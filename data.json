@@ -278,8 +278,9 @@
    "id": "melon",
    "name": "Melon",
    "group": "veg",
-   "status": "growing",
-   "note": ""
+   "status": "ready",
+   "note": "",
+   "updatedAt": 1796083111343
   },
   {
    "id": "strawberry-sequoia",
