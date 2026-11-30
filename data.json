@@ -187,8 +187,9 @@
    "id": "butternut-squash",
    "name": "Squash 'Butternut'",
    "group": "veg",
-   "status": "ready",
-   "note": ""
+   "status": "growing",
+   "note": "",
+   "updatedAt": 1796082574080
   },
   {
    "id": "zucchini",
