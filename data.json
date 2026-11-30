@@ -79,8 +79,9 @@
    "id": "basil-emerald-tower",
    "name": "Basil 'Emerald Tower'",
    "group": "herbs",
-   "status": "ready",
-   "note": ""
+   "status": "wanted",
+   "note": "",
+   "updatedAt": 1796083108050
   },
   {
    "id": "kentucky-colonel-mint",
