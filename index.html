@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mystic Ranch Harvest Board</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky header with group filters, then three status columns (stack on phones). Cards move by drag or by tapping a status. */
+:root {
+  --bg: #eef0ea;
+  --surface: #f8f9f5;
+  --card: #ffffff;
+  --fg: #1d2a22;
+  --muted: #5d6b62;
+  --line: #d3d9cf;
+  --accent: #2f6b4a;
+  --grow: #3f7d58;
+  --ready: #b8860b;
+  --want: #7a3e6b;
+  --g-herbs: #4f8f5a;
+  --g-alliums: #8a6fb0;
+  --g-peppers: #c4452f;
+  --g-veg: #c08a1e;
+  --g-fruit: #d7762b;
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131a15; --surface: #1a231d; --card: #222d25; --fg: #e6ece4; --muted: #9bab9f; --line: #34423a;
+    --accent: #6fbf8e; --grow: #6fbf8e; --ready: #e0b13c; --want: #d58bc4;
+    --g-herbs: #78b884; --g-alliums: #b59ad6; --g-peppers: #ee7b66; --g-veg: #e0ab4a; --g-fruit: #f0974f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131a15; --surface: #1a231d; --card: #222d25; --fg: #e6ece4; --muted: #9bab9f; --line: #34423a;
+  --accent: #6fbf8e; --grow: #6fbf8e; --ready: #e0b13c; --want: #d58bc4;
+  --g-herbs: #78b884; --g-alliums: #b59ad6; --g-peppers: #ee7b66; --g-veg: #e0ab4a; --g-fruit: #f0974f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
+h1 { font-family: var(--font-head); font-size: 1.75rem; line-height: 1.1; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.brand { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.logo { width: 72px; height: auto; border-radius: 10px; background: #000; flex: none; }
+.sub { color: var(--muted); margin: 4px 0 0; font-size: 0.9rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn { background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; padding: 9px 14px; font-weight: 600; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.btn.danger { background: transparent; color: var(--g-peppers); border: 1px solid var(--g-peppers); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.harvest-tip { margin: 0 0 14px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ready); border-radius: 6px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; display: inline-flex; gap: 7px; align-items: center; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 820px) { .board { grid-template-columns: minmax(0, 1fr); } }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-height: 140px; }
+.col.over { outline: 2px dashed var(--accent); outline-offset: -4px; }
+.col h2 { font-family: var(--font-head); font-size: 1rem; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; letter-spacing: .01em; }
+.col h2 .count { margin-left: auto; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.col h2 .bar { width: 4px; height: 18px; border-radius: 2px; background: var(--c); }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; display: grid; gap: 6px; cursor: grab; }
+.card.dragging { opacity: .4; }
+.card .top { display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
+.card .name { font-weight: 600; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.card .edit { background: none; border: 0; color: var(--muted); font-size: 0.8rem; padding: 0 2px; text-decoration: underline; }
+.card .note { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.card .when { color: var(--muted); font-size: 0.75rem; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.seg button { border: 1px solid var(--line); background: transparent; border-radius: 5px; padding: 6px 2px; font-size: 0.75rem; min-height: 34px; }
+.seg button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); font-weight: 600; }
+.empty { color: var(--muted); font-size: 0.88rem; padding: 6px 2px; }
+.banner { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px; color: var(--muted); margin-bottom: 14px; }
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.modal { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; width: min(420px, 100%); display: grid; gap: 12px; }
+.modal h3 { font-family: var(--font-head); margin: 0; font-size: 1.15rem; }
+label { display: grid; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+input, select, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.row .spacer { margin-right: auto; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: opacity .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="Mystic Ranch gold dragon logo" width="72" height="67">
+      <div>
+      <h1>Mystic Ranch Harvest Board</h1>
+      <p class="sub">Drag a card, or tap a status on it. Chef: move what you want to <b>Chef wants</b> and add a quantity in the note.</p>
+      </div>
+    </div>
+    <button class="btn" id="add" disabled>Add crop</button>
+  </header>
+  <p class="harvest-tip"><b>Harvesting:</b> for the best flavour, harvest in the morning (just after sunrise, before full sun), then bring it straight into the kitchen and keep it in a shaded space.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter by group"></div>
+  <div id="banner"></div>
+  <div class="board" id="board"></div>
+</div>
+<div id="modal-root"></div>
+
+<script>
+(function () {
+  var API = 'https://api.npoint.io/fef39bb6b409f157e854';
+  var SEED = [{"id":"lemon-thyme","name":"Lemon thyme (variegated gold)","group":"herbs","status":"ready","note":""},{"id":"golden-oregano","name":"Golden oregano","group":"herbs","status":"ready","note":""},{"id":"rosemary-lemonade","name":"Rosemary 'Lemonade'","group":"herbs","status":"ready","note":""},{"id":"rosemary-trailing","name":"Rosemary, trailing","group":"herbs","status":"ready","note":""},{"id":"italian-parsley","name":"Italian parsley","group":"herbs","status":"ready","note":""},{"id":"cilantro","name":"Cilantro","group":"herbs","status":"ready","note":""},{"id":"french-tarragon","name":"French tarragon","group":"herbs","status":"ready","note":""},{"id":"indian-dill","name":"Indian dill","group":"herbs","status":"ready","note":""},{"id":"thai-basil","name":"Thai basil","group":"herbs","status":"ready","note":""},{"id":"greek-basil","name":"Greek basil","group":"herbs","status":"ready","note":""},{"id":"basil-emerald-tower","name":"Basil 'Emerald Tower'","group":"herbs","status":"ready","note":""},{"id":"kentucky-colonel-mint","name":"Kentucky Colonel mint","group":"herbs","status":"ready","note":""},{"id":"mojito-mint","name":"Mojito mint","group":"herbs","status":"ready","note":""},{"id":"chocolate-mint","name":"Chocolate mint","group":"herbs","status":"ready","note":""},{"id":"lemon-balm","name":"Lemon balm","group":"herbs","status":"ready","note":""},{"id":"lavender","name":"Lavender","group":"herbs","status":"ready","note":""},{"id":"lemongrass","name":"Lemongrass","group":"herbs","status":"ready","note":""},{"id":"talon-onion","name":"Talon onion","group":"alliums","status":"ready","note":""},{"id":"garlic","name":"Garlic","group":"alliums","status":"ready","note":""},{"id":"garlic-chives","name":"Garlic chives","group":"alliums","status":"ready","note":""},{"id":"bell-pepper","name":"Bell pepper (California Wonder)","group":"peppers","status":"ready","note":""},{"id":"habanero","name":"Habanero","group":"peppers","status":"ready","note":""},{"id":"jalapeno","name":"Jalapeño","group":"peppers","status":"ready","note":""},{"id":"anaheim","name":"Anaheim chili","group":"peppers","status":"ready","note":""},{"id":"poblano","name":"Poblano","group":"peppers","status":"ready","note":""},{"id":"bibb-lettuce","name":"Bibb lettuce","group":"veg","status":"ready","note":""},{"id":"butternut-squash","name":"Butternut squash","group":"veg","status":"ready","note":""},{"id":"zucchini","name":"Zucchini (dark green)","group":"veg","status":"ready","note":""},{"id":"cucumber-mini-me","name":"Cucumber 'Mini Me'","group":"veg","status":"ready","note":""},{"id":"eggplant-millionaire","name":"Eggplant 'Millionaire'","group":"veg","status":"ready","note":""},{"id":"okra","name":"Okra","group":"veg","status":"ready","note":""},{"id":"tomato-beefmaster","name":"Tomato 'Beefmaster'","group":"veg","status":"ready","note":""},{"id":"figs","name":"Figs","group":"fruit","status":"ready","note":""},{"id":"lemons","name":"Lemons","group":"fruit","status":"ready","note":""},{"id":"oranges","name":"Oranges","group":"fruit","status":"ready","note":""},{"id":"tangerines","name":"Tangerines","group":"fruit","status":"ready","note":""},{"id":"mexican-tarragon","name":"Mexican tarragon","group":"herbs","status":"growing","note":""},{"id":"melon","name":"Melon","group":"veg","status":"growing","note":""},{"id":"strawberry-sequoia","name":"Strawberry 'Sequoia'","group":"fruit","status":"growing","note":""}];
+    var STATUSES = [
+    { id: 'growing', label: 'Growing', short: 'Growing', c: 'var(--grow)' },
+    { id: 'ready', label: 'Ready to harvest', short: 'Ready', c: 'var(--ready)' },
+    { id: 'wanted', label: 'Chef wants', short: 'Chef wants', c: 'var(--want)' }
+  ];
+  var GROUPS = [
+    { id: 'herbs', label: 'Herbs', c: 'var(--g-herbs)' },
+    { id: 'alliums', label: 'Alliums', c: 'var(--g-alliums)' },
+    { id: 'peppers', label: 'Peppers', c: 'var(--g-peppers)' },
+    { id: 'veg', label: 'Vegetables', c: 'var(--g-veg)' },
+    { id: 'fruit', label: 'Fruit', c: 'var(--g-fruit)' }
+  ];
+  var crops = [], filter = 'all', dragging = false, pendingRender = false, modalOpen = false;
+  var loaded = false, errMsg = '', queue = Promise.resolve(), saving = 0;
+  var configured = API.indexOf('PASTE_') !== 0;
+
+  var $board = document.getElementById('board'), $filters = document.getElementById('filters'),
+      $banner = document.getElementById('banner'), $add = document.getElementById('add'), $modal = document.getElementById('modal-root');
+
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) for (var k in props) {
+      if (k === 'text') n.textContent = props[k];
+      else if (k === 'class') n.className = props[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), props[k]);
+      else n.setAttribute(k, props[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function groupOf(id) { return GROUPS.filter(function (g) { return g.id === id; })[0] || GROUPS[3]; }
+  function ago(ts) {
+    if (!ts) return '';
+    var m = Math.round((Date.now() - ts) / 60000);
+    if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60); if (h < 24) return h + ' h ago';
+    return Math.round(h / 24) + ' d ago';
+  }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'crop'; }
+
+  // First load of a brand-new bin: it has no crops list yet, so fill it with the starter crops.
+  function fetchList() {
+    return fetch(API, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('read ' + r.status); return r.json(); })
+      .then(function (j) {
+        if (j && Array.isArray(j.crops)) return j.crops;
+        var start = SEED.map(function (c) { return Object.assign({}, c); });
+        return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crops: start }) })
+          .then(function (r) { if (!r.ok) throw new Error('seed ' + r.status); return start; });
+      });
+  }
+  // Re-read the latest list, apply one change, write it back. Changes go one at a time so quick taps don't overwrite each other.
+  function change(fn) {
+    saving++;
+    queue = queue.then(function () {
+      return fetchList().then(function (latest) {
+        var next = fn(latest);
+        return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crops: next }) })
+          .then(function (r) { if (!r.ok) throw new Error('write ' + r.status); crops = next; errMsg = ''; });
+      });
+    }).catch(function () { errMsg = 'Could not save that change. Check your connection and try again.'; return refresh(true); })
+      .then(function () { saving--; render(); });
+    return queue;
+  }
+  function refresh(force) {
+    if (!configured || (!force && (saving || dragging || modalOpen))) return Promise.resolve();
+    return fetchList().then(function (l) { crops = l; loaded = true; if (!saving) errMsg = ''; render(); })
+      .catch(function () { loaded = true; errMsg = 'Could not reach the board. Showing the last version loaded.'; render(); });
+  }
+
+  function move(id, status) {
+    var c = crops.filter(function (x) { return x.id === id; })[0];
+    if (!c || c.status === status) return;
+    c.status = status; c.updatedAt = Date.now(); render();
+    var ts = c.updatedAt;
+    change(function (l) { return l.map(function (x) { return x.id === id ? Object.assign({}, x, { status: status, updatedAt: ts }) : x; }); });
+  }
+
+  function renderFilters() {
+    $filters.textContent = '';
+    [{ id: 'all', label: 'All' }].concat(GROUPS).forEach(function (g) {
+      var b = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(filter === g.id), onclick: function () { filter = g.id; render(); } });
+      if (g.c) { var d = el('span', { class: 'dot' }); d.style.background = g.c; b.appendChild(d); }
+      b.appendChild(document.createTextNode(g.label)); $filters.appendChild(b);
+    });
+  }
+
+  function card(c) {
+    var g = groupOf(c.group);
+    var dot = el('span', { class: 'dot', title: g.label }); dot.style.background = g.c; dot.style.marginTop = '7px';
+    var top = el('div', { class: 'top' }, [dot, el('div', { class: 'name', text: c.name || 'Untitled' }),
+      el('button', { class: 'edit', type: 'button', text: 'Edit', onclick: function () { openModal(c); } })]);
+    var kids = [top];
+    if (c.note) kids.push(el('div', { class: 'note', text: c.note }));
+    var seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Move ' + c.name });
+    STATUSES.forEach(function (s) {
+      var b = el('button', { type: 'button', text: s.short, 'aria-pressed': String(c.status === s.id), onclick: function () { move(c.id, s.id); } });
+      b.style.setProperty('--c', s.c); seg.appendChild(b);
+    });
+    kids.push(seg);
+    if (c.updatedAt && c.status !== 'growing') kids.push(el('div', { class: 'when', text: 'Updated ' + ago(c.updatedAt) }));
+    var n = el('div', { class: 'card', draggable: 'true' }, kids);
+    n.addEventListener('dragstart', function (e) { dragging = true; n.classList.add('dragging'); e.dataTransfer.setData('text/plain', c.id); e.dataTransfer.effectAllowed = 'move'; });
+    n.addEventListener('dragend', function () { dragging = false; n.classList.remove('dragging'); if (pendingRender) render(); });
+    return n;
+  }
+
+  function render() {
+    if (dragging) { pendingRender = true; return; }
+    pendingRender = false;
+    renderFilters();
+    $add.disabled = !configured;
+    $banner.textContent = '';
+    if (!configured) $banner.appendChild(el('div', { class: 'banner', text: 'This board is not connected to its storage yet. Set the API address at the top of the script in index.html.' }));
+    else if (!loaded) $banner.appendChild(el('div', { class: 'banner', text: 'Loading the board…' }));
+    else if (!crops.length) $banner.appendChild(el('div', { class: 'banner', text: 'No crops yet. Use Add crop to put the first card on the board.' }));
+    if (errMsg) $banner.appendChild(el('div', { class: 'banner', text: errMsg }));
+    $board.textContent = '';
+    STATUSES.forEach(function (s) {
+      var items = crops.filter(function (c) { return (c.status || 'growing') === s.id && (filter === 'all' || c.group === filter); })
+        .sort(function (a, b) { return (a.name || '').localeCompare(b.name || ''); });
+      var h = el('h2', null, [el('span', { class: 'bar' }), el('span', { text: s.label }), el('span', { class: 'count', text: String(items.length) })]);
+      var list = el('div', { class: 'list' });
+      items.forEach(function (c) { list.appendChild(card(c)); });
+      if (!items.length) list.appendChild(el('div', { class: 'empty', text: s.id === 'wanted' ? 'Nothing requested.' : s.id === 'ready' ? 'Nothing ready.' : 'Nothing here.' }));
+      var col = el('section', { class: 'col' }, [h, list]); col.style.setProperty('--c', s.c);
+      col.addEventListener('dragover', function (e) { e.preventDefault(); col.classList.add('over'); });
+      col.addEventListener('dragleave', function () { col.classList.remove('over'); });
+      col.addEventListener('drop', function (e) { e.preventDefault(); col.classList.remove('over'); var id = e.dataTransfer.getData('text/plain'); dragging = false; if (id) move(id, s.id); render(); });
+      $board.appendChild(col);
+    });
+  }
+
+  function openModal(c) {
+    var isNew = !c; modalOpen = true;
+    var name = el('input', { id: 'f-name', type: 'text', maxlength: '80' }); name.value = c ? c.name : '';
+    var group = el('select', { id: 'f-group' });
+    GROUPS.forEach(function (g) { group.appendChild(el('option', { value: g.id, text: g.label })); });
+    group.value = c ? c.group : (filter !== 'all' ? filter : 'veg');
+    var note = el('textarea', { id: 'f-note', rows: '2', maxlength: '200', placeholder: 'Quantity, day needed, or condition' }); note.value = c ? (c.note || '') : '';
+    var err = el('div', { class: 'note', style: 'color:var(--g-peppers)' });
+    function close() { modalOpen = false; $modal.textContent = ''; render(); }
+    var delArmed = false;
+    var del = isNew ? null : el('button', { class: 'btn danger spacer', type: 'button', text: 'Delete', onclick: function () {
+      if (!delArmed) { delArmed = true; del.textContent = 'Tap again to delete'; return; }
+      crops = crops.filter(function (x) { return x.id !== c.id; });
+      change(function (l) { return l.filter(function (x) { return x.id !== c.id; }); }); close();
+    } });
+    var save = el('button', { class: 'btn', type: 'button', text: isNew ? 'Add' : 'Save', onclick: function () {
+      var nm = name.value.trim();
+      if (!nm) { err.textContent = 'Enter a name.'; return; }
+      var now = Date.now();
+      if (isNew) {
+        var id = slug(nm);
+        if (crops.some(function (x) { return x.id === id; })) id += '-' + Math.random().toString(36).slice(2, 5);
+        var nc = { id: id, name: nm, group: group.value, status: 'growing', note: note.value.trim(), updatedAt: now };
+        crops.push(nc);
+        change(function (l) { return l.some(function (x) { return x.id === id; }) ? l : l.concat([nc]); });
+      } else {
+        var upd = { name: nm, group: group.value, note: note.value.trim(), updatedAt: now };
+        Object.assign(c, upd);
+        change(function (l) { return l.map(function (x) { return x.id === c.id ? Object.assign({}, x, upd) : x; }); });
+      }
+      close();
+    } });
+    var cancel = el('button', { class: 'btn ghost', type: 'button', text: 'Cancel', onclick: close });
+    var m = el('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': isNew ? 'Add crop' : 'Edit crop' }, [
+      el('h3', { text: isNew ? 'Add crop' : 'Edit crop' }),
+      el('label', { for: 'f-name', text: 'Name' }, [name]),
+      el('label', { for: 'f-group', text: 'Group' }, [group]),
+      el('label', { for: 'f-note', text: 'Note' }, [note]),
+      err, el('div', { class: 'row' }, [del, cancel, save])
+    ]);
+    var scrim = el('div', { class: 'scrim' }, [m]);
+    scrim.addEventListener('mousedown', function (e) { if (e.target === scrim) close(); });
+    $modal.textContent = ''; $modal.appendChild(scrim); name.focus();
+  }
+
+  $add.addEventListener('click', function () { openModal(null); });
+  render();
+  refresh(true);
+  setInterval(refresh, 20000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
