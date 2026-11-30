@@ -131,8 +131,9 @@
    "id": "talon-onion",
    "name": "Onion 'Talon'",
    "group": "alliums",
-   "status": "ready",
-   "note": ""
+   "status": "growing",
+   "note": "",
+   "updatedAt": 1796082695763
   },
   {
    "id": "garlic",
