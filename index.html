@@ -63,7 +63,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
 .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-@media (max-width: 820px) { .board { grid-template-columns: minmax(0, 1fr); } }
 .col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-height: 140px; }
 .col.over { outline: 2px dashed var(--accent); outline-offset: -4px; }
 .col h2 { font-family: var(--font-head); font-size: 1rem; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; letter-spacing: .01em; }
@@ -111,6 +110,28 @@ body::before { content: ""; position: fixed; inset: 0; background: url(logo-bg.p
 .dock-items li { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 4px 0; overflow-wrap: anywhere; }
 .dock-items .x { background: none; border: 0; font-size: 1.2rem; line-height: 1; color: var(--muted); padding: 0 6px; min-height: 32px; }
 body { padding-bottom: 96px; }
+
+.mv { display: none; }
+@media (max-width: 820px) {
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .col { padding: 6px; min-height: 100px; }
+  .col h2 { font-size: 0.78rem; gap: 4px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 6px; }
+  .col h2 .bar { display: none; }
+  .col h2 .count { margin-left: auto; }
+  .list { gap: 6px; }
+  .card { padding: 6px; gap: 5px; }
+  .card .top { flex-wrap: wrap; gap: 4px; }
+  .card .top .dot { display: none; }
+  .card .name { flex: 1 1 100%; font-size: 0.78rem; line-height: 1.25; }
+  .card .addl, .card .edit { font-size: 0.68rem; padding: 4px 5px; min-height: 30px; }
+  .card .edit { margin-left: auto; }
+  .seg { display: none; }
+  .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mv button { border: 1px solid var(--line); background: transparent; border-radius: 5px; min-height: 36px; font-size: 1.2rem; line-height: 1; }
+  .mv button:disabled { opacity: .3; }
+  .card .when { font-size: 0.65rem; }
+  .empty { font-size: 0.75rem; }
+}
 </style>
 </head>
 <body>
@@ -288,6 +309,11 @@ body { padding-bottom: 96px; }
       b.style.setProperty('--c', s.c); seg.appendChild(b);
     });
     kids.push(seg);
+    var si = STATUSES.map(function (s) { return s.id; }).indexOf(c.status || 'growing');
+    var mvPrev = el('button', { type: 'button', text: '\u2039', 'aria-label': 'Move to ' + (STATUSES[si - 1] ? STATUSES[si - 1].label : ''), onclick: function () { move(c.id, STATUSES[si - 1].id); } });
+    var mvNext = el('button', { type: 'button', text: '\u203a', 'aria-label': 'Move to ' + (STATUSES[si + 1] ? STATUSES[si + 1].label : ''), onclick: function () { move(c.id, STATUSES[si + 1].id); } });
+    mvPrev.disabled = si <= 0; mvNext.disabled = si >= STATUSES.length - 1;
+    kids.push(el('div', { class: 'mv' }, [mvPrev, mvNext]));
     if (c.updatedAt && c.status !== 'growing') kids.push(el('div', { class: 'when', text: 'Updated ' + ago(c.updatedAt) }));
     var n = el('div', { class: 'card', draggable: 'true' }, kids);
     n.addEventListener('dragstart', function (e) { dragging = true; n.classList.add('dragging'); e.dataTransfer.setData('text/plain', c.id); e.dataTransfer.effectAllowed = 'move'; });
