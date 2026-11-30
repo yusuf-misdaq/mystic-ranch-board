@@ -223,8 +223,9 @@
    "id": "okra",
    "name": "Okra",
    "group": "veg",
-   "status": "ready",
-   "note": ""
+   "status": "growing",
+   "note": "",
+   "updatedAt": 1796082691613
   },
   {
    "id": "tomato-beefmaster",
