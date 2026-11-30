@@ -106,10 +106,11 @@
   },
   {
    "id": "lemon-balm",
-   "name": "Lemon balm",
+   "name": "Lemon balm (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082653512
   },
   {
    "id": "lavender",
