@@ -1,0 +1,278 @@
+{
+ "crops": [
+  {
+   "id": "lemon-thyme",
+   "name": "Thyme 'Lemon (varigold)'",
+   "group": "herbs",
+   "status": "ready",
+   "note": "",
+   "updatedAt": 1796082566473
+  },
+  {
+   "id": "golden-oregano",
+   "name": "Oregano 'Golden'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "rosemary-lemonade",
+   "name": "Rosemary 'Lemonade'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "rosemary-trailing",
+   "name": "Rosemary 'Trailing'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "italian-parsley",
+   "name": "Parsley 'Italian'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro (By Dining Table)",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "french-tarragon",
+   "name": "Tarragon 'French'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "indian-dill",
+   "name": "Dill 'Indian'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "thai-basil",
+   "name": "Basil 'Thai'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "greek-basil",
+   "name": "Basil 'Greek'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "basil-emerald-tower",
+   "name": "Basil 'Emerald Tower'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "kentucky-colonel-mint",
+   "name": "Mint 'Kentucky Colonel'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "mojito-mint",
+   "name": "Mint 'Mojito'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "chocolate-mint",
+   "name": "Mint 'Chocolate'",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "lemon-balm",
+   "name": "Lemon balm",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "group": "herbs",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "talon-onion",
+   "name": "Onion 'Talon'",
+   "group": "alliums",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "group": "alliums",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "garlic-chives",
+   "name": "Garlic chives",
+   "group": "alliums",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "bell-pepper",
+   "name": "Pepper 'Bell (California Wonder)'",
+   "group": "peppers",
+   "status": "growing",
+   "note": ""
+  },
+  {
+   "id": "habanero",
+   "name": "Pepper 'Habanero'",
+   "group": "peppers",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "jalapeno",
+   "name": "Pepper 'Jalapeño'",
+   "group": "peppers",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "anaheim",
+   "name": "Pepper 'Anaheim'",
+   "group": "peppers",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "poblano",
+   "name": "Pepper 'Poblano'",
+   "group": "peppers",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "bibb-lettuce",
+   "name": "Lettuce 'Bibb'",
+   "group": "veg",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "butternut-squash",
+   "name": "Squash 'Butternut'",
+   "group": "veg",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini 'Dark green'",
+   "group": "veg",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "cucumber-mini-me",
+   "name": "Cucumber 'Mini Me'",
+   "group": "veg",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "eggplant-millionaire",
+   "name": "Eggplant 'Millionaire'",
+   "group": "veg",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "group": "veg",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "tomato-beefmaster",
+   "name": "Tomato 'Beefmaster'",
+   "group": "veg",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "figs",
+   "name": "Figs",
+   "group": "fruit",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "lemons",
+   "name": "Lemons",
+   "group": "fruit",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "oranges",
+   "name": "Oranges",
+   "group": "fruit",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "tangerines",
+   "name": "Tangerines",
+   "group": "fruit",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "mexican-tarragon",
+   "name": "Tarragon 'Mexican'",
+   "group": "herbs",
+   "status": "growing",
+   "note": ""
+  },
+  {
+   "id": "melon",
+   "name": "Melon",
+   "group": "veg",
+   "status": "growing",
+   "note": ""
+  },
+  {
+   "id": "strawberry-sequoia",
+   "name": "Strawberry 'Sequoia'",
+   "group": "fruit",
+   "status": "growing",
+   "note": ""
+  }
+ ]
+}
