@@ -125,7 +125,7 @@ body::before { content: ""; position: fixed; inset: 0; background: url(logo-bg.p
 
 <script>
 (function () {
-  var API = 'https://api.npoint.io/fef39bb6b409f157e854';
+  var API = 'https://jsonblob.com/api/jsonBlob/01a22eca-e5eb-71fb-8db7-2a0a0d97595f';
   var SEED = [{"id":"lemon-thyme","name":"Thyme 'Lemon (variegated gold)'","group":"herbs","status":"ready","note":""},{"id":"golden-oregano","name":"Oregano 'Golden'","group":"herbs","status":"ready","note":""},{"id":"rosemary-lemonade","name":"Rosemary 'Lemonade'","group":"herbs","status":"ready","note":""},{"id":"rosemary-trailing","name":"Rosemary 'Trailing'","group":"herbs","status":"ready","note":""},{"id":"italian-parsley","name":"Parsley 'Italian'","group":"herbs","status":"ready","note":""},{"id":"cilantro","name":"Cilantro","group":"herbs","status":"ready","note":""},{"id":"french-tarragon","name":"Tarragon 'French'","group":"herbs","status":"ready","note":""},{"id":"indian-dill","name":"Dill 'Indian'","group":"herbs","status":"ready","note":""},{"id":"thai-basil","name":"Basil 'Thai'","group":"herbs","status":"ready","note":""},{"id":"greek-basil","name":"Basil 'Greek'","group":"herbs","status":"ready","note":""},{"id":"basil-emerald-tower","name":"Basil 'Emerald Tower'","group":"herbs","status":"ready","note":""},{"id":"kentucky-colonel-mint","name":"Mint 'Kentucky Colonel'","group":"herbs","status":"ready","note":""},{"id":"mojito-mint","name":"Mint 'Mojito'","group":"herbs","status":"ready","note":""},{"id":"chocolate-mint","name":"Mint 'Chocolate'","group":"herbs","status":"ready","note":""},{"id":"lemon-balm","name":"Lemon balm","group":"herbs","status":"ready","note":""},{"id":"lavender","name":"Lavender","group":"herbs","status":"ready","note":""},{"id":"lemongrass","name":"Lemongrass","group":"herbs","status":"ready","note":""},{"id":"talon-onion","name":"Onion 'Talon'","group":"alliums","status":"ready","note":""},{"id":"garlic","name":"Garlic","group":"alliums","status":"ready","note":""},{"id":"garlic-chives","name":"Garlic chives","group":"alliums","status":"ready","note":""},{"id":"bell-pepper","name":"Pepper 'Bell (California Wonder)'","group":"peppers","status":"ready","note":""},{"id":"habanero","name":"Pepper 'Habanero'","group":"peppers","status":"ready","note":""},{"id":"jalapeno","name":"Pepper 'Jalapeño'","group":"peppers","status":"ready","note":""},{"id":"anaheim","name":"Pepper 'Anaheim'","group":"peppers","status":"ready","note":""},{"id":"poblano","name":"Pepper 'Poblano'","group":"peppers","status":"ready","note":""},{"id":"bibb-lettuce","name":"Lettuce 'Bibb'","group":"veg","status":"ready","note":""},{"id":"butternut-squash","name":"Squash 'Butternut'","group":"veg","status":"ready","note":""},{"id":"zucchini","name":"Zucchini 'Dark green'","group":"veg","status":"ready","note":""},{"id":"cucumber-mini-me","name":"Cucumber 'Mini Me'","group":"veg","status":"ready","note":""},{"id":"eggplant-millionaire","name":"Eggplant 'Millionaire'","group":"veg","status":"ready","note":""},{"id":"okra","name":"Okra","group":"veg","status":"ready","note":""},{"id":"tomato-beefmaster","name":"Tomato 'Beefmaster'","group":"veg","status":"ready","note":""},{"id":"figs","name":"Figs","group":"fruit","status":"ready","note":""},{"id":"lemons","name":"Lemons","group":"fruit","status":"ready","note":""},{"id":"oranges","name":"Oranges","group":"fruit","status":"ready","note":""},{"id":"tangerines","name":"Tangerines","group":"fruit","status":"ready","note":""},{"id":"mexican-tarragon","name":"Tarragon 'Mexican'","group":"herbs","status":"growing","note":""},{"id":"melon","name":"Melon","group":"veg","status":"growing","note":""},{"id":"strawberry-sequoia","name":"Strawberry 'Sequoia'","group":"fruit","status":"growing","note":""}];
     var STATUSES = [
     { id: 'growing', label: 'Growing', short: 'Growing', c: 'var(--grow)' },
@@ -171,11 +171,11 @@ body::before { content: ""; position: fixed; inset: 0; background: url(logo-bg.p
   function tidy(list) { return list.map(function (c) { var r = RENAMES[c.id]; return r && r.slice(0, -1).indexOf(c.name) >= 0 ? Object.assign({}, c, { name: r[r.length - 1] }) : c; }); }
   // First load of a brand-new bin: it has no crops list yet, so fill it with the starter crops.
   function fetchList() {
-    return fetch(API, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('read ' + r.status); return r.json(); })
+    return fetch(API, { cache: 'no-store', headers: { 'Accept': 'application/json' } }).then(function (r) { if (!r.ok) throw new Error('read ' + r.status); return r.json(); })
       .then(function (j) {
         if (j && Array.isArray(j.crops)) return tidy(j.crops);
         var start = SEED.map(function (c) { return Object.assign({}, c); });
-        return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crops: start }) })
+        return fetch(API, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ crops: start }) })
           .then(function (r) { if (!r.ok) throw new Error('seed ' + r.status); return start; });
       });
   }
@@ -185,16 +185,16 @@ body::before { content: ""; position: fixed; inset: 0; background: url(logo-bg.p
     queue = queue.then(function () {
       return fetchList().then(function (latest) {
         var next = fn(latest);
-        return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crops: next }) })
+        return fetch(API, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ crops: next }) })
           .then(function (r) { if (!r.ok) throw new Error('write ' + r.status); crops = next; errMsg = ''; });
       });
-    }).catch(function () { errMsg = 'Could not save that change. Check your connection and try again.'; return refresh(true); })
+    }).catch(function (e) { errMsg = 'Could not save that change (' + ((e && e.message) || 'network error') + '). Your change was not kept; try again.'; return refresh(true); })
       .then(function () { saving--; render(); });
     return queue;
   }
   function refresh(force) {
     if (!configured || (!force && (saving || dragging || modalOpen))) return Promise.resolve();
-    return fetchList().then(function (l) { crops = l; loaded = true; if (!saving) errMsg = ''; render(); })
+    return fetchList().then(function (l) { crops = l; loaded = true; render(); })
       .catch(function () { loaded = true; errMsg = 'Could not reach the board. Showing the last version loaded.'; render(); });
   }
 
