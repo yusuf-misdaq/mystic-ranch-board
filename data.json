@@ -72,8 +72,9 @@
    "id": "greek-basil",
    "name": "Basil 'Greek'",
    "group": "herbs",
-   "status": "ready",
-   "note": ""
+   "status": "growing",
+   "note": "",
+   "updatedAt": 1796083109360
   },
   {
    "id": "basil-emerald-tower",
