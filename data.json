@@ -40,10 +40,11 @@
   },
   {
    "id": "cilantro",
-   "name": "Cilantro (By Dining Table)",
+   "name": "Cilantro (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082719015
   },
   {
    "id": "french-tarragon",
