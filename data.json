@@ -286,9 +286,9 @@
    "id": "lime",
    "name": "Lime",
    "group": "fruit",
-   "status": "growing",
+   "status": "ready",
    "note": "",
-   "updatedAt": 1796082677566
+   "updatedAt": 1796082679780
   }
  ]
 }
