@@ -98,10 +98,11 @@
   },
   {
    "id": "chocolate-mint",
-   "name": "Mint 'Chocolate'",
+   "name": "Mint 'Chocolate' (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082626929
   },
   {
    "id": "lemon-balm",
