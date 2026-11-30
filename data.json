@@ -47,10 +47,11 @@
   },
   {
    "id": "french-tarragon",
-   "name": "Tarragon 'French'",
+   "name": "Tarragon 'French' (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082660882
   },
   {
    "id": "indian-dill",
