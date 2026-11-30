@@ -115,10 +115,11 @@
   },
   {
    "id": "lavender",
-   "name": "Lavender",
+   "name": "Lavender (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082712962
   },
   {
    "id": "lemongrass",
