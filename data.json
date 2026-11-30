@@ -89,10 +89,11 @@
   },
   {
    "id": "mojito-mint",
-   "name": "Mint 'Mojito'",
+   "name": "Mint 'Mojito' (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082615396
   },
   {
    "id": "chocolate-mint",
