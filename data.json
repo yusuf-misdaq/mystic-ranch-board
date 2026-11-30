@@ -82,10 +82,11 @@
   },
   {
    "id": "kentucky-colonel-mint",
-   "name": "Mint 'Kentucky Colonel'",
+   "name": "Mint 'Kentucky Colonel' (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082618162
   },
   {
    "id": "mojito-mint",
