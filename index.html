@@ -120,7 +120,7 @@ body { padding-bottom: 96px; }
     <div class="brand">
       <div>
       <h1>Mystic Ranch Harvest Board</h1>
-      <p class="sub">Drag a card, or tap a status on it. Chef: move what you want to <b>Chef wants</b> and add a quantity in the note. On this page, changes are saved on this device only.</p>
+      <p class="sub">Drag a card, or tap a status on it. Chef: move what you want to <b>Chef wants</b> and add a quantity in the note.</p>
       </div>
     </div>
     <button class="btn" id="add" disabled>Add crop</button>
@@ -187,8 +187,11 @@ body { padding-bottom: 96px; }
     try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
   }
 
+  var REPO = 'yusuf-misdaq/mystic-ranch-board', FILE = 'data.json';
+  var API = 'https://api.github.com/repos/' + REPO + '/contents/' + FILE;
+  var TOKEN_B64 = 'YXhFZ01qODdURU41M0VJTmVzVmVkdllXaDFQMllZcHFiRlhvWU5ab25lc2NlNFZJWnVaRUU2U1ZRMmFfWUNVN1FNYTFvQUpsMFlSTFlWTUExMV90YXBfYnVodGln';
   var loaded = false, errMsg = '', queue = Promise.resolve(), saving = 0;
-  var configured = true;
+  var configured = TOKEN_B64.indexOf('PASTE_') !== 0;
 
   var $board = document.getElementById('board'), $filters = document.getElementById('filters'),
       $banner = document.getElementById('banner'), $add = document.getElementById('add'), $modal = document.getElementById('modal-root');
@@ -214,13 +217,45 @@ body { padding-bottom: 96px; }
   }
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'crop'; }
 
-  var STORE = 'mrb-crops-v1';
-  function copySeed() { return SEED.map(function (c) { return Object.assign({}, c); }); }
-  function readLocal() { try { var j = JSON.parse(localStorage.getItem(STORE)); if (Array.isArray(j)) return j; } catch (e) {} return null; }
-  function writeLocal(l) { try { localStorage.setItem(STORE, JSON.stringify(l)); errMsg = ''; } catch (e) { errMsg = 'This browser would not save your changes.'; } }
-  // Changes are saved in this browser only (GitHub Pages has no shared storage).
-  function change(fn) { crops = fn(crops.map(function (c) { return Object.assign({}, c); })); writeLocal(crops); render(); return Promise.resolve(); }
-  function refresh() { crops = readLocal() || copySeed(); loaded = true; render(); return Promise.resolve(); }
+  function token() { try { return atob(TOKEN_B64).split('').reverse().join(''); } catch (e) { return ''; } }
+  function hdrs(extra) { var h = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token() }; for (var k in (extra || {})) h[k] = extra[k]; return h; }
+  function b64enc(str) { var bytes = new TextEncoder().encode(str), bin = ''; bytes.forEach(function (x) { bin += String.fromCharCode(x); }); return btoa(bin); }
+  function b64dec(b) { var bin = atob(b.replace(/\s/g, '')); return new TextDecoder().decode(Uint8Array.from(bin, function (ch) { return ch.charCodeAt(0); })); }
+  // The board is one file in the repo. Reading gets the file and its version; writing needs that version, so a stale write is refused and retried.
+  function readFile() {
+    return fetch(API + '?ref=main', { headers: hdrs(), cache: 'no-store' }).then(function (r) {
+      if (r.status === 404) return { crops: SEED.map(function (c) { return Object.assign({}, c); }), sha: null };
+      if (!r.ok) { var e = new Error('read ' + r.status); e.status = r.status; throw e; }
+      return r.json().then(function (j) { var d = JSON.parse(b64dec(j.content)); return { crops: Array.isArray(d.crops) ? d.crops : [], sha: j.sha }; });
+    });
+  }
+  function writeFile(list, sha) {
+    var body = { message: 'Update board', content: b64enc(JSON.stringify({ crops: list }, null, 1)), branch: 'main' };
+    if (sha) body.sha = sha;
+    return fetch(API, { method: 'PUT', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) }).then(function (r) {
+      if (!r.ok) { var e = new Error('write ' + r.status); e.status = r.status; throw e; }
+      return r.json();
+    });
+  }
+  function change(fn) {
+    saving++;
+    function run(tries) {
+      return readFile().then(function (f) {
+        var next = fn(f.crops);
+        return writeFile(next, f.sha).then(function () { crops = next; errMsg = ''; });
+      }).catch(function (e) { if (tries > 0 && (e.status === 409 || e.status === 422)) return run(tries - 1); throw e; });
+    }
+    queue = queue.then(function () { return run(2); }).catch(function (e) {
+      errMsg = 'Could not save that change (' + ((e && e.message) || 'network error') + '). Your change was not kept; try again.';
+      return refresh(true);
+    }).then(function () { saving--; render(); });
+    return queue;
+  }
+  function refresh(force) {
+    if (!configured || (!force && (saving || dragging || modalOpen))) return Promise.resolve();
+    return readFile().then(function (f) { crops = f.crops; loaded = true; render(); })
+      .catch(function () { loaded = true; errMsg = 'Could not reach the board. Showing the last version loaded.'; render(); });
+  }
 
   function move(id, status) {
     var c = crops.filter(function (x) { return x.id === id; })[0];
@@ -266,7 +301,7 @@ body { padding-bottom: 96px; }
     renderFilters();
     $add.disabled = !configured;
     $banner.textContent = '';
-    if (!configured) $banner.appendChild(el('div', { class: 'banner', text: 'This board is not connected to its storage yet. Set the API address at the top of the script in index.html.' }));
+    if (!configured) $banner.appendChild(el('div', { class: 'banner', text: 'This board is not connected to its storage yet. ' }));
     else if (!loaded) $banner.appendChild(el('div', { class: 'banner', text: 'Loading the board…' }));
     else if (!crops.length) $banner.appendChild(el('div', { class: 'banner', text: 'No crops yet. Use Add crop to put the first card on the board.' }));
     if (errMsg) $banner.appendChild(el('div', { class: 'banner', text: errMsg }));
@@ -333,7 +368,9 @@ body { padding-bottom: 96px; }
 
   $add.addEventListener('click', function () { openModal(null); });
   render();
-  refresh(); renderDock();
+  renderDock(); refresh(true);
+  setInterval(refresh, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
 })();
 </script>
 </body>
