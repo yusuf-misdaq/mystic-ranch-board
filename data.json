@@ -10,10 +10,11 @@
   },
   {
    "id": "golden-oregano",
-   "name": "Oregano 'Golden'",
+   "name": "Oregano 'Golden' (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082611295
   },
   {
    "id": "rosemary-lemonade",
