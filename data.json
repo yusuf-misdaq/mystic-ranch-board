@@ -31,10 +31,11 @@
   },
   {
    "id": "italian-parsley",
-   "name": "Parsley 'Italian'",
+   "name": "Parsley 'Italian' (By the Table)",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "updatedAt": 1796082598596
   },
   {
    "id": "cilantro",
