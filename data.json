@@ -173,9 +173,9 @@
    "note": "",
    "updatedAt": 1796082653512,
    "unit": "bunches",
-   "available": null,
+   "available": 3,
    "requested": 0,
-   "counted": null
+   "counted": 1796087303608
   },
   {
    "id": "lavender",
