@@ -364,9 +364,9 @@
    "status": "ready",
    "note": "",
    "unit": "pieces",
-   "available": 2,
+   "available": 3,
    "requested": 0,
-   "counted": 1796087177449
+   "counted": 1796087178884
   },
   {
    "id": "figs",
