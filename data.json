@@ -3,11 +3,11 @@
  "crops": [
   {
    "id": "lemon-thyme",
-   "name": "Thyme 'Lemon (varigold)'",
+   "name": "Thyme 'Lemon Varigold’",
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082566473,
+   "updatedAt": 1796087165040,
    "unit": "bunches",
    "available": 4,
    "requested": 0,
