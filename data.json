@@ -1,4 +1,5 @@
 {
+ "v": 2,
  "crops": [
   {
    "id": "lemon-thyme",
@@ -207,9 +208,9 @@
    "note": "",
    "updatedAt": 1796082695763,
    "unit": "bunches",
-   "available": 22,
+   "available": 21,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086301956
   },
   {
    "id": "garlic",
@@ -481,6 +482,5 @@
    "counted": 1796086261941,
    "updatedAt": 1796086261941
   }
- ],
- "v": 2
+ ]
 }
