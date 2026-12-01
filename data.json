@@ -236,14 +236,15 @@
   },
   {
    "id": "bell-pepper",
-   "name": "Pepper 'Bell (California Wonder)'",
+   "name": "Bell Pepper California Wonder'",
    "group": "peppers",
    "status": "growing",
    "note": "",
    "unit": "pieces",
    "available": 1,
    "requested": 0,
-   "counted": 1796086496234
+   "counted": 1796086496234,
+   "updatedAt": 1796087552847
   },
   {
    "id": "habanero",
