@@ -202,11 +202,11 @@
   },
   {
    "id": "talon-onion",
-   "name": "Onion 'Talon'",
+   "name": "Onion 'Talon' (green)",
    "group": "alliums",
    "status": "growing",
    "note": "",
-   "updatedAt": 1796082695763,
+   "updatedAt": 1796087524833,
    "unit": "bunches",
    "available": 23,
    "requested": 0,
