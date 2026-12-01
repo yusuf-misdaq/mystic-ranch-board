@@ -241,9 +241,9 @@
    "status": "growing",
    "note": "",
    "unit": "pieces",
-   "available": null,
+   "available": 1,
    "requested": 0,
-   "counted": null
+   "counted": 1796086496234
   },
   {
    "id": "habanero",
