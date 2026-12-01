@@ -6,7 +6,11 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082566473
+   "updatedAt": 1796082566473,
+   "unit": "bunches",
+   "available": 4,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "golden-oregano",
@@ -14,21 +18,33 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082611295
+   "updatedAt": 1796082611295,
+   "unit": "bunches",
+   "available": 2,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "rosemary-lemonade",
    "name": "Rosemary 'Lemonade'",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "bunches",
+   "available": 15,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "rosemary-trailing",
    "name": "Rosemary 'Trailing'",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "bunches",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "italian-parsley",
@@ -36,7 +52,11 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082598596
+   "updatedAt": 1796082598596,
+   "unit": "bunches",
+   "available": 15,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "cilantro",
@@ -44,7 +64,11 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082719015
+   "updatedAt": 1796082719015,
+   "unit": "bunches",
+   "available": 7,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "french-tarragon",
@@ -52,21 +76,33 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082660882
+   "updatedAt": 1796082660882,
+   "unit": "bunches",
+   "available": 3,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "indian-dill",
    "name": "Dill 'Indian'",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "bunches",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "thai-basil",
    "name": "Basil 'Thai'",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "bunches",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "greek-basil",
@@ -74,7 +110,11 @@
    "group": "herbs",
    "status": "growing",
    "note": "",
-   "updatedAt": 1796083109360
+   "updatedAt": 1796083109360,
+   "unit": "bunches",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "basil-emerald-tower",
@@ -82,7 +122,11 @@
    "group": "herbs",
    "status": "wanted",
    "note": "",
-   "updatedAt": 1796083108050
+   "updatedAt": 1796083108050,
+   "unit": "bunches",
+   "available": 45,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "kentucky-colonel-mint",
@@ -90,7 +134,11 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082618162
+   "updatedAt": 1796082618162,
+   "unit": "bunches",
+   "available": 30,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "mojito-mint",
@@ -98,7 +146,11 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082615396
+   "updatedAt": 1796082615396,
+   "unit": "bunches",
+   "available": 10,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "chocolate-mint",
@@ -106,7 +158,11 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082626929
+   "updatedAt": 1796082626929,
+   "unit": "bunches",
+   "available": 10,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "lemon-balm",
@@ -114,7 +170,11 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082653512
+   "updatedAt": 1796082653512,
+   "unit": "bunches",
+   "available": 30,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "lavender",
@@ -122,14 +182,22 @@
    "group": "herbs",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082712962
+   "updatedAt": 1796082712962,
+   "unit": "bunches",
+   "available": 4,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "lemongrass",
    "name": "Lemongrass",
    "group": "herbs",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "bunches",
+   "available": 5,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "talon-onion",
@@ -137,92 +205,144 @@
    "group": "alliums",
    "status": "growing",
    "note": "",
-   "updatedAt": 1796082695763
+   "updatedAt": 1796082695763,
+   "unit": "bunches",
+   "available": 22,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "garlic",
    "name": "Garlic",
    "group": "alliums",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": 14,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "garlic-chives",
    "name": "Garlic chives",
    "group": "alliums",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "bunches",
+   "available": 6,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "bell-pepper",
    "name": "Pepper 'Bell (California Wonder)'",
    "group": "peppers",
    "status": "growing",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "habanero",
    "name": "Pepper 'Habanero'",
    "group": "peppers",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "jalapeno",
    "name": "Pepper 'Jalapeño'",
    "group": "peppers",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "anaheim",
    "name": "Pepper 'Anaheim'",
    "group": "peppers",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "poblano",
    "name": "Pepper 'Poblano'",
    "group": "peppers",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "bibb-lettuce",
    "name": "Lettuce 'Bibb'",
    "group": "veg",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "butternut-squash",
    "name": "Squash 'Butternut'",
    "group": "veg",
    "status": "growing",
-   "note": "",
-   "updatedAt": 1796082574080
+   "note": "1 growing",
+   "updatedAt": 1796082574080,
+   "unit": "pieces",
+   "available": 0,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "zucchini",
    "name": "Zucchini 'Dark green'",
    "group": "veg",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "cucumber-mini-me",
    "name": "Cucumber 'Mini Me'",
    "group": "veg",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "eggplant-millionaire",
    "name": "Eggplant 'Millionaire'",
    "group": "veg",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "okra",
@@ -230,64 +350,100 @@
    "group": "veg",
    "status": "growing",
    "note": "",
-   "updatedAt": 1796082691613
+   "updatedAt": 1796082691613,
+   "unit": "pieces",
+   "available": 1,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "tomato-beefmaster",
    "name": "Tomato 'Beefmaster'",
    "group": "veg",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "figs",
    "name": "Figs",
    "group": "fruit",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": 15,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "lemons",
    "name": "Lemons",
    "group": "fruit",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "oranges",
    "name": "Oranges",
    "group": "fruit",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": 75,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "tangerines",
    "name": "Tangerines",
    "group": "fruit",
    "status": "ready",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": 100,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "mexican-tarragon",
    "name": "Tarragon 'Mexican'",
    "group": "herbs",
    "status": "growing",
-   "note": ""
+   "note": "",
+   "unit": "bunches",
+   "available": null,
+   "requested": 0,
+   "counted": null
   },
   {
    "id": "melon",
-   "name": "Melon",
+   "name": "Watermelon",
    "group": "veg",
    "status": "ready",
-   "note": "",
-   "updatedAt": 1796083111343
+   "note": "2 growing",
+   "updatedAt": 1796083111343,
+   "unit": "pieces",
+   "available": 0,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "strawberry-sequoia",
    "name": "Strawberry 'Sequoia'",
    "group": "fruit",
    "status": "growing",
-   "note": ""
+   "note": "",
+   "unit": "pieces",
+   "available": 0,
+   "requested": 0,
+   "counted": 1796086261941
   },
   {
    "id": "lime",
@@ -295,7 +451,36 @@
    "group": "fruit",
    "status": "ready",
    "note": "",
-   "updatedAt": 1796082679780
+   "updatedAt": 1796082679780,
+   "unit": "pieces",
+   "available": 100,
+   "requested": 0,
+   "counted": 1796086261941
+  },
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "group": "veg",
+   "status": "growing",
+   "note": "1 growing",
+   "unit": "pieces",
+   "available": 0,
+   "requested": 0,
+   "counted": 1796086261941,
+   "updatedAt": 1796086261941
+  },
+  {
+   "id": "lemon-verbena",
+   "name": "Lemon verbena",
+   "group": "herbs",
+   "status": "ready",
+   "note": "",
+   "unit": "bunches",
+   "available": 7,
+   "requested": 0,
+   "counted": 1796086261941,
+   "updatedAt": 1796086261941
   }
- ]
+ ],
+ "v": 2
 }
