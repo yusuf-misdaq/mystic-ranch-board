@@ -173,9 +173,9 @@
    "note": "",
    "updatedAt": 1796082653512,
    "unit": "bunches",
-   "available": 30,
+   "available": null,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": null
   },
   {
    "id": "lavender",
@@ -481,6 +481,18 @@
    "requested": 0,
    "counted": 1796086261941,
    "updatedAt": 1796086261941
+  },
+  {
+   "id": "lemon-basil",
+   "name": "Basil 'Lemon'",
+   "group": "herbs",
+   "status": "ready",
+   "note": "",
+   "unit": "bunches",
+   "available": 30,
+   "requested": 0,
+   "counted": 1796086489556,
+   "updatedAt": 1796086489556
   }
  ]
 }
