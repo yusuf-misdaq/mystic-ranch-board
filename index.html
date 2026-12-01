@@ -152,7 +152,7 @@ body { padding-bottom: 96px; }
     <div class="brand">
       <div>
       <h1>Mystic Ranch Harvest Board</h1>
-      <p class="sub">Drag a card, or tap a status on it. Chef: set <b>Requested</b> on any card and it shows in red at the top.</p>
+      <p class="sub">Drag a card, or tap a status on it. Chef: move a card to <b>Chef wants</b> or set <b>Requested</b>, and it shows in red at the top.</p>
       </div>
     </div>
     <button class="btn" id="add" disabled>Add crop</button>
@@ -345,7 +345,9 @@ body { padding-bottom: 96px; }
     if (c.requested > 0 && c.available !== null && c.requested > c.available) rows.push(el('div', { class: 'short', text: 'Short by ' + (c.requested - c.available) + ' ' + c.unit }));
     var foot = el('div', { class: 'stock-foot' }, [el('span', { class: 'when', text: c.counted ? 'Counted ' + ago(c.counted) : 'Not counted yet' })]);
     if (c.requested > 0) foot.appendChild(el('button', { class: 'btn ghost small', type: 'button', text: 'Harvested for chef', title: 'Take the requested amount off Available and clear the request', onclick: function () {
-      queueUpdate(c.id, c.available === null ? { requested: 0 } : { available: Math.max(0, c.available - c.requested), requested: 0, counted: Date.now() });
+      var f = c.available === null ? { requested: 0 } : { available: Math.max(0, c.available - c.requested), requested: 0, counted: Date.now() };
+      if (c.status === 'wanted') { f.status = 'ready'; f.updatedAt = Date.now(); }
+      queueUpdate(c.id, f);
     } }));
     rows.push(foot);
     return el('div', { class: 'stock' }, rows);
@@ -390,18 +392,23 @@ body { padding-bottom: 96px; }
     return n;
   }
 
+  // The red box lists every card the chef has asked for: an amount in Requested, or the card moved to Chef wants.
   function renderRequests() {
     var box = document.getElementById('requests'); box.textContent = '';
-    var reqs = crops.filter(function (c) { return c.requested > 0; }).sort(function (a, b) { return (a.name || '').localeCompare(b.name || ''); });
+    var reqs = crops.filter(function (c) { return c.requested > 0 || c.status === 'wanted'; }).sort(function (a, b) { return (a.name || '').localeCompare(b.name || ''); });
     if (!reqs.length) return;
     var sec = el('section', { class: 'requests', 'aria-label': 'Chef requests' }, [el('h2', { text: 'Chef requests (' + reqs.length + ')' })]);
     reqs.forEach(function (c) {
-      var detail = c.available === null ? 'Not counted yet' : c.available + ' available' + (c.requested > c.available ? ' \u2013 short by ' + (c.requested - c.available) : '');
+      var hasQty = c.requested > 0;
+      var detail = c.available === null ? 'Not counted yet' : c.available + ' available' + (hasQty && c.requested > c.available ? ' \u2013 short by ' + (c.requested - c.available) : '');
       var row = el('div', { class: 'req-row' }, [
-        el('div', { class: 'req-main' }, [el('span', { class: 'req-name', text: c.name }), el('span', { class: 'req-qty', text: c.requested + ' ' + c.unit })]),
+        el('div', { class: 'req-main' }, [el('span', { class: 'req-name', text: c.name }), el('span', { class: 'req-qty', text: hasQty ? c.requested + ' ' + c.unit : 'no amount given' })]),
         el('span', { class: 'req-detail', text: detail }),
-        el('button', { class: 'btn', type: 'button', text: 'Harvested for chef', onclick: function () {
-          queueUpdate(c.id, c.available === null ? { requested: 0 } : { available: Math.max(0, c.available - c.requested), requested: 0, counted: Date.now() });
+        el('button', { class: 'btn', type: 'button', text: hasQty ? 'Harvested for chef' : 'Clear request', onclick: function () {
+          var f = hasQty && c.available !== null ? { available: Math.max(0, c.available - c.requested), counted: Date.now() } : {};
+          f.requested = 0;
+          if (c.status === 'wanted') { f.status = 'ready'; f.updatedAt = Date.now(); }
+          queueUpdate(c.id, f);
         } })
       ]);
       sec.appendChild(row);
