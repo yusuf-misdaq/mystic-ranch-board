@@ -417,12 +417,13 @@
    "id": "mexican-tarragon",
    "name": "Tarragon 'Mexican'",
    "group": "herbs",
-   "status": "growing",
+   "status": "wanted",
    "note": "",
    "unit": "bunches",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "updatedAt": 1796094940280
   },
   {
    "id": "melon",
