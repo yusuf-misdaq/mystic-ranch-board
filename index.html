@@ -111,6 +111,18 @@ body::before { content: ""; position: fixed; inset: 0; background: url(logo-bg.p
 .dock-items li { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 4px 0; overflow-wrap: anywhere; }
 .dock-items .x { background: none; border: 0; font-size: 1.2rem; line-height: 1; color: var(--muted); padding: 0 6px; min-height: 32px; }
 body { padding-bottom: 96px; }
+
+.stock { display: grid; gap: 6px; background: color-mix(in srgb, var(--bg) 55%, transparent); border-radius: 6px; padding: 8px; }
+.stock-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.stock-row .lbl { width: 70px; flex: none; font-size: 0.76rem; color: var(--muted); }
+.stock-row .unit { font-size: 0.82rem; color: var(--muted); }
+.step { display: inline-flex; align-items: center; gap: 4px; }
+.step button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: 1.15rem; line-height: 1; padding: 0; }
+.stock .num { width: 58px; text-align: center; padding: 6px 2px; font-weight: 600; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.stock .num::-webkit-outer-spin-button, .stock .num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.short { color: var(--g-peppers); font-size: 0.8rem; font-weight: 600; }
+.stock-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.btn.small { padding: 5px 9px; font-size: 0.78rem; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -136,7 +148,7 @@ body { padding-bottom: 96px; }
 
 <script>
 (function () {
-  var SEED = [{"id":"lemon-thyme","name":"Thyme 'Lemon (variegated gold)'","group":"herbs","status":"ready","note":""},{"id":"golden-oregano","name":"Oregano 'Golden'","group":"herbs","status":"ready","note":""},{"id":"rosemary-lemonade","name":"Rosemary 'Lemonade'","group":"herbs","status":"ready","note":""},{"id":"rosemary-trailing","name":"Rosemary 'Trailing'","group":"herbs","status":"ready","note":""},{"id":"italian-parsley","name":"Parsley 'Italian'","group":"herbs","status":"ready","note":""},{"id":"cilantro","name":"Cilantro (By Dining Table)","group":"herbs","status":"ready","note":""},{"id":"french-tarragon","name":"Tarragon 'French'","group":"herbs","status":"ready","note":""},{"id":"indian-dill","name":"Dill 'Indian'","group":"herbs","status":"ready","note":""},{"id":"thai-basil","name":"Basil 'Thai'","group":"herbs","status":"ready","note":""},{"id":"greek-basil","name":"Basil 'Greek'","group":"herbs","status":"ready","note":""},{"id":"basil-emerald-tower","name":"Basil 'Emerald Tower'","group":"herbs","status":"ready","note":""},{"id":"kentucky-colonel-mint","name":"Mint 'Kentucky Colonel'","group":"herbs","status":"ready","note":""},{"id":"mojito-mint","name":"Mint 'Mojito'","group":"herbs","status":"ready","note":""},{"id":"chocolate-mint","name":"Mint 'Chocolate'","group":"herbs","status":"ready","note":""},{"id":"lemon-balm","name":"Lemon balm","group":"herbs","status":"ready","note":""},{"id":"lavender","name":"Lavender","group":"herbs","status":"ready","note":""},{"id":"lemongrass","name":"Lemongrass","group":"herbs","status":"ready","note":""},{"id":"talon-onion","name":"Onion 'Talon'","group":"alliums","status":"ready","note":""},{"id":"garlic","name":"Garlic","group":"alliums","status":"ready","note":""},{"id":"garlic-chives","name":"Garlic chives","group":"alliums","status":"ready","note":""},{"id":"bell-pepper","name":"Pepper 'Bell (California Wonder)'","group":"peppers","status":"growing","note":""},{"id":"habanero","name":"Pepper 'Habanero'","group":"peppers","status":"ready","note":""},{"id":"jalapeno","name":"Pepper 'Jalapeño'","group":"peppers","status":"ready","note":""},{"id":"anaheim","name":"Pepper 'Anaheim'","group":"peppers","status":"ready","note":""},{"id":"poblano","name":"Pepper 'Poblano'","group":"peppers","status":"ready","note":""},{"id":"bibb-lettuce","name":"Lettuce 'Bibb'","group":"veg","status":"ready","note":""},{"id":"butternut-squash","name":"Squash 'Butternut'","group":"veg","status":"ready","note":""},{"id":"zucchini","name":"Zucchini 'Dark green'","group":"veg","status":"ready","note":""},{"id":"cucumber-mini-me","name":"Cucumber 'Mini Me'","group":"veg","status":"ready","note":""},{"id":"eggplant-millionaire","name":"Eggplant 'Millionaire'","group":"veg","status":"ready","note":""},{"id":"okra","name":"Okra","group":"veg","status":"ready","note":""},{"id":"tomato-beefmaster","name":"Tomato 'Beefmaster'","group":"veg","status":"ready","note":""},{"id":"figs","name":"Figs","group":"fruit","status":"ready","note":""},{"id":"lemons","name":"Lemons","group":"fruit","status":"ready","note":""},{"id":"oranges","name":"Oranges","group":"fruit","status":"ready","note":""},{"id":"tangerines","name":"Tangerines","group":"fruit","status":"ready","note":""},{"id":"mexican-tarragon","name":"Tarragon 'Mexican'","group":"herbs","status":"growing","note":""},{"id":"melon","name":"Melon","group":"veg","status":"growing","note":""},{"id":"strawberry-sequoia","name":"Strawberry 'Sequoia'","group":"fruit","status":"growing","note":""}];
+  var SEED = [{"id":"lemon-thyme","name":"Thyme 'Lemon (variegated gold)'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"golden-oregano","name":"Oregano 'Golden'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"rosemary-lemonade","name":"Rosemary 'Lemonade'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"rosemary-trailing","name":"Rosemary 'Trailing'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"italian-parsley","name":"Parsley 'Italian'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"cilantro","name":"Cilantro (By Dining Table)","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"french-tarragon","name":"Tarragon 'French'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"indian-dill","name":"Dill 'Indian'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"thai-basil","name":"Basil 'Thai'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"greek-basil","name":"Basil 'Greek'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"basil-emerald-tower","name":"Basil 'Emerald Tower'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"kentucky-colonel-mint","name":"Mint 'Kentucky Colonel'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"mojito-mint","name":"Mint 'Mojito'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"chocolate-mint","name":"Mint 'Chocolate'","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"lemon-balm","name":"Lemon balm","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"lavender","name":"Lavender","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"lemongrass","name":"Lemongrass","group":"herbs","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"talon-onion","name":"Onion 'Talon'","group":"alliums","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"garlic","name":"Garlic","group":"alliums","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"garlic-chives","name":"Garlic chives","group":"alliums","status":"ready","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"bell-pepper","name":"Pepper 'Bell (California Wonder)'","group":"peppers","status":"growing","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"habanero","name":"Pepper 'Habanero'","group":"peppers","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"jalapeno","name":"Pepper 'Jalapeño'","group":"peppers","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"anaheim","name":"Pepper 'Anaheim'","group":"peppers","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"poblano","name":"Pepper 'Poblano'","group":"peppers","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"bibb-lettuce","name":"Lettuce 'Bibb'","group":"veg","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"butternut-squash","name":"Squash 'Butternut'","group":"veg","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"zucchini","name":"Zucchini 'Dark green'","group":"veg","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"cucumber-mini-me","name":"Cucumber 'Mini Me'","group":"veg","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"eggplant-millionaire","name":"Eggplant 'Millionaire'","group":"veg","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"okra","name":"Okra","group":"veg","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"tomato-beefmaster","name":"Tomato 'Beefmaster'","group":"veg","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"figs","name":"Figs","group":"fruit","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"lemons","name":"Lemons","group":"fruit","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"oranges","name":"Oranges","group":"fruit","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"tangerines","name":"Tangerines","group":"fruit","status":"ready","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"mexican-tarragon","name":"Tarragon 'Mexican'","group":"herbs","status":"growing","note":"","unit":"bunches","available":null,"requested":0,"counted":null},{"id":"melon","name":"Melon","group":"veg","status":"growing","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"strawberry-sequoia","name":"Strawberry 'Sequoia'","group":"fruit","status":"growing","note":"","unit":"pieces","available":null,"requested":0,"counted":null},{"id":"limes","name":"Limes","group":"fruit","status":"growing","note":"","unit":"pieces","available":null,"requested":0,"counted":null}];
     var STATUSES = [
     { id: 'growing', label: 'Growing', short: 'Growing', c: 'var(--grow)' },
     { id: 'ready', label: 'Ready to harvest', short: 'Ready', c: 'var(--ready)' },
@@ -222,15 +234,30 @@ body { padding-bottom: 96px; }
   function b64enc(str) { var bytes = new TextEncoder().encode(str), bin = ''; bytes.forEach(function (x) { bin += String.fromCharCode(x); }); return btoa(bin); }
   function b64dec(b) { var bin = atob(b.replace(/\s/g, '')); return new TextDecoder().decode(Uint8Array.from(bin, function (ch) { return ch.charCodeAt(0); })); }
   // The board is one file in the repo. Reading gets the file and its version; writing needs that version, so a stale write is refused and retried.
+  function unitFor(c) { return (c.group === 'herbs' || c.id === 'garlic-chives' || c.id === 'talon-onion') ? 'bunches' : 'pieces'; }
+  function normalize(c) {
+    var o = Object.assign({}, c);
+    if (!o.unit) o.unit = unitFor(o);
+    if (o.available === undefined) o.available = null;
+    if (o.requested === undefined) o.requested = 0;
+    if (o.counted === undefined) o.counted = null;
+    return o;
+  }
+  // Older saved boards have no stock fields and no Limes card: fill them in on read.
+  function migrate(d) {
+    var l = Array.isArray(d.crops) ? d.crops.map(normalize) : [];
+    if (!(d.v >= 2) && !l.some(function (c) { return /^lime/i.test(c.name || '') || /^lime/.test(c.id || ''); })) l.push(normalize({ id: 'limes', name: 'Limes', group: 'fruit', status: 'growing', note: '' }));
+    return l;
+  }
   function readFile() {
     return fetch(API + '?ref=main', { headers: hdrs(), cache: 'no-store' }).then(function (r) {
       if (r.status === 404) return { crops: SEED.map(function (c) { return Object.assign({}, c); }), sha: null };
       if (!r.ok) { var e = new Error('read ' + r.status); e.status = r.status; throw e; }
-      return r.json().then(function (j) { var d = JSON.parse(b64dec(j.content)); return { crops: Array.isArray(d.crops) ? d.crops : [], sha: j.sha }; });
+      return r.json().then(function (j) { var d = JSON.parse(b64dec(j.content)); return { crops: migrate(d), sha: j.sha }; });
     });
   }
   function writeFile(list, sha) {
-    var body = { message: 'Update board', content: b64enc(JSON.stringify({ crops: list }, null, 1)), branch: 'main' };
+    var body = { message: 'Update board', content: b64enc(JSON.stringify({ v: 2, crops: list }, null, 1)), branch: 'main' };
     if (sha) body.sha = sha;
     return fetch(API, { method: 'PUT', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) }).then(function (r) {
       if (!r.ok) { var e = new Error('write ' + r.status); e.status = r.status; throw e; }
@@ -242,7 +269,7 @@ body { padding-bottom: 96px; }
     function run(tries) {
       return readFile().then(function (f) {
         var next = fn(f.crops);
-        return writeFile(next, f.sha).then(function () { crops = next; errMsg = ''; });
+        return writeFile(next, f.sha).then(function () { crops = next; reapplyPending(); errMsg = ''; });
       }).catch(function (e) { if (tries > 0 && (e.status === 409 || e.status === 422)) return run(tries - 1); throw e; });
     }
     queue = queue.then(function () { return run(2); }).catch(function (e) {
@@ -252,9 +279,55 @@ body { padding-bottom: 96px; }
     return queue;
   }
   function refresh(force) {
-    if (!configured || (!force && (saving || dragging || modalOpen))) return Promise.resolve();
+    if (!configured || (!force && (saving || dragging || modalOpen || pendTimer || numFocused()))) return Promise.resolve();
     return readFile().then(function (f) { crops = f.crops; loaded = true; render(); })
       .catch(function () { loaded = true; errMsg = 'Could not reach the board. Showing the last version loaded.'; render(); });
+  }
+
+  var pending = {}, pendTimer = null;
+  function queueUpdate(id, fields) {
+    var c = crops.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    Object.assign(c, fields);
+    pending[id] = Object.assign(pending[id] || {}, fields);
+    clearTimeout(pendTimer); pendTimer = setTimeout(flushPending, 800);
+    render();
+  }
+  // Several quick taps become one save. The saved values are the final numbers, not the taps.
+  function flushPending() {
+    var p = pending; pending = {}; pendTimer = null;
+    if (!Object.keys(p).length) return;
+    change(function (l) { return l.map(function (x) { return p[x.id] ? Object.assign({}, x, p[x.id]) : x; }); });
+  }
+  function reapplyPending() {
+    Object.keys(pending).forEach(function (id) { var c = crops.filter(function (x) { return x.id === id; })[0]; if (c) Object.assign(c, pending[id]); });
+  }
+  function numFocused() { var a = document.activeElement; return !!(a && a.classList && a.classList.contains('num')); }
+  function stepper(value, label, onset) {
+    var inp = el('input', { type: 'number', inputmode: 'numeric', min: '0', step: '1', class: 'num', 'aria-label': label, placeholder: '–' });
+    inp.value = value === null ? '' : String(value);
+    inp.addEventListener('change', function () {
+      var t = inp.value.trim(); var v = t === '' ? null : Math.max(0, Math.round(Number(t)));
+      if (v !== null && isNaN(v)) v = 0; onset(v);
+    });
+    var minus = el('button', { type: 'button', text: '\u2212', 'aria-label': 'One less ' + label, onclick: function () { onset(Math.max(0, (value || 0) - 1)); } });
+    var plus = el('button', { type: 'button', text: '+', 'aria-label': 'One more ' + label, onclick: function () { onset((value || 0) + 1); } });
+    return el('div', { class: 'step' }, [minus, inp, plus]);
+  }
+  function stock(c) {
+    var setAvail = function (v) { queueUpdate(c.id, { available: v, counted: v === null ? null : Date.now() }); };
+    var setReq = function (v) { queueUpdate(c.id, { requested: v || 0 }); };
+    var rows = [
+      el('div', { class: 'stock-row' }, [el('span', { class: 'lbl', text: 'Available' }), stepper(c.available, 'available ' + c.name, setAvail), el('span', { class: 'unit', text: c.unit })]),
+      el('div', { class: 'stock-row' }, [el('span', { class: 'lbl', text: 'Requested' }), stepper(c.requested || 0, 'requested ' + c.name, setReq), el('span', { class: 'unit', text: c.unit })])
+    ];
+    if (c.requested > 0 && c.available !== null && c.requested > c.available) rows.push(el('div', { class: 'short', text: 'Short by ' + (c.requested - c.available) + ' ' + c.unit }));
+    var foot = el('div', { class: 'stock-foot' }, [el('span', { class: 'when', text: c.counted ? 'Counted ' + ago(c.counted) : 'Not counted yet' })]);
+    if (c.requested > 0) foot.appendChild(el('button', { class: 'btn ghost small', type: 'button', text: 'Harvested for chef', title: 'Take the requested amount off Available and clear the request', onclick: function () {
+      queueUpdate(c.id, c.available === null ? { requested: 0 } : { available: Math.max(0, c.available - c.requested), requested: 0, counted: Date.now() });
+    } }));
+    rows.push(foot);
+    return el('div', { class: 'stock' }, rows);
   }
 
   function move(id, status) {
@@ -282,6 +355,7 @@ body { padding-bottom: 96px; }
       el('button', { class: 'edit', type: 'button', text: 'Edit', onclick: function () { openModal(c); } })]);
     var kids = [top];
     if (c.note) kids.push(el('div', { class: 'note', text: c.note }));
+    kids.push(stock(c));
     var seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Move ' + c.name });
     STATUSES.forEach(function (s) {
       var b = el('button', { type: 'button', text: s.short, 'aria-pressed': String(c.status === s.id), onclick: function () { move(c.id, s.id); } });
@@ -327,6 +401,10 @@ body { padding-bottom: 96px; }
     var group = el('select', { id: 'f-group' });
     GROUPS.forEach(function (g) { group.appendChild(el('option', { value: g.id, text: g.label })); });
     group.value = c ? c.group : (filter !== 'all' ? filter : 'veg');
+    var unit = el('select', { id: 'f-unit' });
+    ['bunches', 'pieces'].forEach(function (u) { unit.appendChild(el('option', { value: u, text: u })); });
+    unit.value = c ? c.unit : (group.value === 'herbs' ? 'bunches' : 'pieces');
+    var avail = el('input', { id: 'f-avail', type: 'number', inputmode: 'numeric', min: '0', step: '1', placeholder: 'Not counted' }); avail.value = c && c.available !== null ? String(c.available) : '';
     var note = el('textarea', { id: 'f-note', rows: '2', maxlength: '200', placeholder: 'Quantity, day needed, or condition' }); note.value = c ? (c.note || '') : '';
     var err = el('div', { class: 'note', style: 'color:var(--g-peppers)' });
     function close() { modalOpen = false; $modal.textContent = ''; render(); }
@@ -343,11 +421,14 @@ body { padding-bottom: 96px; }
       if (isNew) {
         var id = slug(nm);
         if (crops.some(function (x) { return x.id === id; })) id += '-' + Math.random().toString(36).slice(2, 5);
-        var nc = { id: id, name: nm, group: group.value, status: 'growing', note: note.value.trim(), updatedAt: now };
+        var av = avail.value.trim() === '' ? null : Math.max(0, Math.round(Number(avail.value)) || 0);
+        var nc = { id: id, name: nm, group: group.value, status: 'growing', note: note.value.trim(), updatedAt: now, unit: unit.value, available: av, requested: 0, counted: av === null ? null : now };
         crops.push(nc);
         change(function (l) { return l.some(function (x) { return x.id === id; }) ? l : l.concat([nc]); });
       } else {
-        var upd = { name: nm, group: group.value, note: note.value.trim(), updatedAt: now };
+        var upd = { name: nm, group: group.value, note: note.value.trim(), updatedAt: now, unit: unit.value };
+        var av2 = avail.value.trim() === '' ? null : Math.max(0, Math.round(Number(avail.value)) || 0);
+        if (av2 !== c.available) { upd.available = av2; upd.counted = av2 === null ? null : now; }
         Object.assign(c, upd);
         change(function (l) { return l.map(function (x) { return x.id === c.id ? Object.assign({}, x, upd) : x; }); });
       }
@@ -358,6 +439,8 @@ body { padding-bottom: 96px; }
       el('h3', { text: isNew ? 'Add crop' : 'Edit crop' }),
       el('label', { for: 'f-name', text: 'Name' }, [name]),
       el('label', { for: 'f-group', text: 'Group' }, [group]),
+      el('label', { for: 'f-unit', text: 'Counted in' }, [unit]),
+      el('label', { for: 'f-avail', text: 'Available now' }, [avail]),
       el('label', { for: 'f-note', text: 'Note' }, [note]),
       err, el('div', { class: 'row' }, [del, cancel, save])
     ]);
@@ -370,7 +453,8 @@ body { padding-bottom: 96px; }
   render();
   renderDock(); refresh(true);
   setInterval(refresh, 15000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) flushPending(); else refresh(); });
+  window.addEventListener('pagehide', flushPending);
 })();
 </script>
 </body>
