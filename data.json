@@ -472,7 +472,7 @@
   },
   {
    "id": "lemon-verbena",
-   "name": "Lemon verbena",
+   "name": "Lemon verbena (By the Table)",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -480,7 +480,7 @@
    "available": 7,
    "requested": 0,
    "counted": 1796086261941,
-   "updatedAt": 1796086261941
+   "updatedAt": 1796087284391
   },
   {
    "id": "lemon-basil",
