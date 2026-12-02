@@ -138,7 +138,11 @@
    "available": 43,
    "requested": 0,
    "counted": 1796245461798,
-   "location": "Top bed #2 · Top middle bed #4"
+   "location": "Top bed #2 · Top middle bed #4",
+   "harvest": {
+    "day": "2026-12-02",
+    "qty": 2
+   }
   },
   {
    "id": "kentucky-colonel-mint",
@@ -460,7 +464,11 @@
    "requested": 0,
    "counted": 1796245588624,
    "updatedAt": 1796245588624,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "harvest": {
+    "day": "2026-12-02",
+    "qty": 1
+   }
   },
   {
    "id": "melon",
