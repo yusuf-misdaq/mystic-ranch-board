@@ -122,9 +122,9 @@
    "note": "",
    "updatedAt": 1796083109360,
    "unit": "bunches",
-   "available": null,
+   "available": 15,
    "requested": 0,
-   "counted": null,
+   "counted": 1796244000517,
    "location": "Top bed #2"
   },
   {
@@ -460,7 +460,7 @@
    "requested": 0,
    "counted": null,
    "updatedAt": 1796094940280,
-   "location": ""
+   "location": "By Dining Table"
   },
   {
    "id": "melon",
