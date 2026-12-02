@@ -130,7 +130,7 @@ body { padding-bottom: 96px; }
 :root { --alert: #c62828; }
 .requests { background: var(--alert); color: #fff; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 8px; box-shadow: 0 4px 16px rgba(198, 40, 40, .35); }
 .requests h2 { font-family: var(--font-head); font-size: 1.2rem; margin: 0; text-transform: uppercase; letter-spacing: .05em; }
-.harvested { position: relative; overflow: hidden; background: #e3f2fc; color: #17476a; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 6px; border: 1px solid #c4e1f5; }
+.harvested { position: relative; overflow: hidden; background: #b6daf4; color: #0e3a5c; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 6px; border: 1px solid #8cc0e6; }
 .harvested h2 { font-family: var(--font-head); font-size: 1.1rem; margin: 0 0 2px; text-transform: uppercase; letter-spacing: .05em; }
 .harvested .thumb { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 84px; height: 84px; color: #f6fbff; pointer-events: none; }
 .harvested .thumb svg { width: 100%; height: 100%; display: block; }
@@ -442,7 +442,7 @@ body { padding-bottom: 96px; }
     if (!hs.length) return;
     var thumb = el('span', { class: 'thumb', 'aria-hidden': 'true' }); thumb.innerHTML = THUMB;
     var sec = el('section', { class: 'harvested', 'aria-label': 'Harvested today' }, [thumb, el('h2', { text: 'Harvested today' })]);
-    hs.forEach(function (c) { sec.appendChild(el('div', { class: 'h-row' }, [el('span', { class: 'h-name', text: c.name }), el('span', { class: 'h-qty', text: c.harvest.qty + ' ' + (c.harvest.qty === 1 ? c.unit.replace(/s$/, '') : c.unit) })])); });
+    hs.forEach(function (c) { sec.appendChild(el('div', { class: 'h-row' }, [el('span', { class: 'h-name', text: c.name }), el('span', { class: 'h-qty', text: c.harvest.qty + ' ' + (c.harvest.qty === 1 ? (c.unit === 'bunches' ? 'bunch' : c.unit.replace(/s$/, '')) : c.unit) })])); });
     box.appendChild(sec);
   }
   function harvested(c) { return harvestQty[c.id] !== undefined ? harvestQty[c.id] : (c.requested || 1); }
