@@ -12,7 +12,8 @@
    "available": 4,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Bottom bed #9"
+   "location": "Bottom bed #9",
+   "expected": ""
   },
   {
    "id": "golden-oregano",
@@ -25,7 +26,8 @@
    "available": 2,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table · Bottom bed #9"
+   "location": "By Dining Table · Bottom bed #9",
+   "expected": ""
   },
   {
    "id": "rosemary-lemonade",
@@ -37,7 +39,8 @@
    "available": 15,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Bottom bed #9"
+   "location": "Bottom bed #9",
+   "expected": ""
   },
   {
    "id": "rosemary-trailing",
@@ -49,7 +52,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Bottom bed #9"
+   "location": "Bottom bed #9",
+   "expected": ""
   },
   {
    "id": "italian-parsley",
@@ -62,7 +66,8 @@
    "available": 15,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "cilantro",
@@ -75,7 +80,8 @@
    "available": 7,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "french-tarragon",
@@ -88,7 +94,8 @@
    "available": 3,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "indian-dill",
@@ -100,7 +107,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Middle bed #6"
+   "location": "Middle bed #6",
+   "expected": ""
   },
   {
    "id": "thai-basil",
@@ -112,7 +120,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Top bed #2 · Top middle bed #4"
+   "location": "Top bed #2 · Top middle bed #4",
+   "expected": ""
   },
   {
    "id": "greek-basil",
@@ -125,7 +134,8 @@
    "available": 15,
    "requested": 0,
    "counted": 1796244000517,
-   "location": "Top bed #2"
+   "location": "Top bed #2",
+   "expected": ""
   },
   {
    "id": "basil-emerald-tower",
@@ -142,7 +152,8 @@
    "harvest": {
     "day": "2026-12-02",
     "qty": 2
-   }
+   },
+   "expected": ""
   },
   {
    "id": "kentucky-colonel-mint",
@@ -155,7 +166,8 @@
    "available": 30,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "mojito-mint",
@@ -168,7 +180,8 @@
    "available": 10,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "chocolate-mint",
@@ -181,7 +194,8 @@
    "available": 10,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "lemon-balm",
@@ -194,7 +208,8 @@
    "available": 3,
    "requested": 0,
    "counted": 1796087303608,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "lavender",
@@ -207,7 +222,8 @@
    "available": 4,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "lemongrass",
@@ -219,7 +235,8 @@
    "available": 5,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Bottom bed #10"
+   "location": "Bottom bed #10",
+   "expected": ""
   },
   {
    "id": "talon-onion",
@@ -232,7 +249,8 @@
    "available": 12,
    "requested": 0,
    "counted": 1796093152048,
-   "location": "Lower middle bed #7"
+   "location": "Lower middle bed #7",
+   "expected": ""
   },
   {
    "id": "garlic",
@@ -244,7 +262,8 @@
    "available": 14,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Lower middle bed #7"
+   "location": "Lower middle bed #7",
+   "expected": ""
   },
   {
    "id": "garlic-chives",
@@ -256,7 +275,8 @@
    "available": 6,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Lower middle bed #7"
+   "location": "Lower middle bed #7",
+   "expected": ""
   },
   {
    "id": "bell-pepper",
@@ -269,7 +289,8 @@
    "requested": 0,
    "counted": 1796086496234,
    "updatedAt": 1796087552847,
-   "location": "Middle lower bed #8"
+   "location": "Middle lower bed #8",
+   "expected": "~Late Dec–Jan (cold slows ripening)"
   },
   {
    "id": "habanero",
@@ -281,7 +302,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Middle lower bed #8"
+   "location": "Middle lower bed #8",
+   "expected": ""
   },
   {
    "id": "jalapeno",
@@ -293,7 +315,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Middle lower bed #8"
+   "location": "Middle lower bed #8",
+   "expected": ""
   },
   {
    "id": "anaheim",
@@ -305,7 +328,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Middle lower bed #8"
+   "location": "Middle lower bed #8",
+   "expected": ""
   },
   {
    "id": "poblano",
@@ -317,7 +341,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Middle lower bed #8"
+   "location": "Middle lower bed #8",
+   "expected": ""
   },
   {
    "id": "bibb-lettuce",
@@ -329,7 +354,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Middle bed #6"
+   "location": "Middle bed #6",
+   "expected": ""
   },
   {
    "id": "butternut-squash",
@@ -342,7 +368,8 @@
    "available": 0,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Top middle bed #3"
+   "location": "Top middle bed #3",
+   "expected": "~Dec–Jan, once the rind is hard and tan"
   },
   {
    "id": "zucchini",
@@ -354,7 +381,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": ""
+   "location": "",
+   "expected": ""
   },
   {
    "id": "cucumber-mini-me",
@@ -366,7 +394,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Middle bed #6"
+   "location": "Middle bed #6",
+   "expected": ""
   },
   {
    "id": "eggplant-millionaire",
@@ -378,7 +407,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Top bed #1"
+   "location": "Top bed #1",
+   "expected": ""
   },
   {
    "id": "okra",
@@ -391,7 +421,8 @@
    "available": 1,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Top bed #1"
+   "location": "Top bed #1",
+   "expected": "~Pods now; slows in cold, stops at frost"
   },
   {
    "id": "tomato-beefmaster",
@@ -403,7 +434,8 @@
    "available": 5,
    "requested": 0,
    "counted": 1796087184988,
-   "location": "Top middle bed #4"
+   "location": "Top middle bed #4",
+   "expected": ""
   },
   {
    "id": "figs",
@@ -415,7 +447,8 @@
    "available": 15,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Fruit trees"
+   "location": "Fruit trees",
+   "expected": ""
   },
   {
    "id": "lemons",
@@ -427,7 +460,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "location": "Fruit trees"
+   "location": "Fruit trees",
+   "expected": ""
   },
   {
    "id": "oranges",
@@ -439,7 +473,8 @@
    "available": 75,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Fruit trees"
+   "location": "Fruit trees",
+   "expected": ""
   },
   {
    "id": "tangerines",
@@ -451,7 +486,8 @@
    "available": 100,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Fruit trees"
+   "location": "Fruit trees",
+   "expected": ""
   },
   {
    "id": "mexican-tarragon",
@@ -468,7 +504,8 @@
    "harvest": {
     "day": "2026-12-02",
     "qty": 1
-   }
+   },
+   "expected": ""
   },
   {
    "id": "melon",
@@ -481,7 +518,8 @@
    "available": 0,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Middle bed #5"
+   "location": "Middle bed #5",
+   "expected": ""
   },
   {
    "id": "strawberry-sequoia",
@@ -493,7 +531,8 @@
    "available": 0,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Top bed #1"
+   "location": "Top bed #1",
+   "expected": "~Spring (Mar–Jun)"
   },
   {
    "id": "lime",
@@ -506,7 +545,8 @@
    "available": 100,
    "requested": 0,
    "counted": 1796086261941,
-   "location": "Fruit trees"
+   "location": "Fruit trees",
+   "expected": ""
   },
   {
    "id": "pumpkin",
@@ -519,7 +559,8 @@
    "requested": 0,
    "counted": 1796086261941,
    "updatedAt": 1796086261941,
-   "location": "Middle bed #5"
+   "location": "Middle bed #5",
+   "expected": "~Dec–Jan, once the rind is hard and the stem dries"
   },
   {
    "id": "lemon-verbena",
@@ -532,7 +573,8 @@
    "requested": 0,
    "counted": 1796086261941,
    "updatedAt": 1796087284391,
-   "location": "By Dining Table"
+   "location": "By Dining Table",
+   "expected": ""
   },
   {
    "id": "lemon-basil",
@@ -545,7 +587,8 @@
    "requested": 0,
    "counted": 1796086489556,
    "updatedAt": 1796086489556,
-   "location": "Top bed #2"
+   "location": "Top bed #2",
+   "expected": ""
   },
   {
    "id": "elephant-garlic",
@@ -558,7 +601,8 @@
    "requested": 0,
    "counted": null,
    "updatedAt": 1796200000000,
-   "location": "Lower middle bed #7"
+   "location": "Lower middle bed #7",
+   "expected": "~Late Jun–Jul"
   },
   {
    "id": "melon-bed3",
@@ -571,7 +615,8 @@
    "requested": 0,
    "counted": null,
    "updatedAt": 1796245546127,
-   "location": "Top middle bed #3"
+   "location": "Top middle bed #3",
+   "expected": "~Summer (needs warm weather)"
   }
  ]
 }

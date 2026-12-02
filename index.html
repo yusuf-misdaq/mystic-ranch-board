@@ -124,6 +124,7 @@ body { padding-bottom: 96px; }
 .stock-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
 .stock-foot .loc { font-size: 0.75rem; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 .stock-foot .counted { margin-left: auto; text-align: right; white-space: nowrap; }
+.expect { font-size: 0.78rem; color: var(--muted); font-style: italic; }
 .stock-foot .btn { flex-basis: 100%; }
 .btn.small { padding: 5px 9px; font-size: 0.78rem; font-weight: 500; }
 
@@ -278,6 +279,7 @@ body { padding-bottom: 96px; }
     if (o.requested === undefined) o.requested = 0;
     if (o.counted === undefined) o.counted = null;
     if (typeof o.location !== 'string') o.location = '';
+    if (typeof o.expected !== 'string') o.expected = '';
     return o;
   }
   // Older saved boards have no stock fields and no Limes card: fill them in on read.
@@ -413,6 +415,7 @@ body { padding-bottom: 96px; }
     var kids = [top];
     if (c.note) kids.push(el('div', { class: 'note', text: c.note }));
     kids.push(stock(c));
+    if (c.status === 'growing') kids.push(el('div', { class: 'expect', text: 'Expected harvest: ' + (c.expected || 'not set') }));
     var seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Move ' + c.name });
     STATUSES.forEach(function (s) {
       var b = el('button', { type: 'button', text: s.short, 'aria-pressed': String(c.status === s.id), onclick: function () { move(c.id, s.id); } });
@@ -535,6 +538,7 @@ body { padding-bottom: 96px; }
     unit.value = c ? c.unit : (group.value === 'herbs' ? 'bunches' : 'pieces');
     var avail = el('input', { id: 'f-avail', type: 'number', inputmode: 'numeric', min: '0', step: '1', placeholder: 'Not counted' }); avail.value = c && c.available !== null ? String(c.available) : '';
     var loc = el('input', { id: 'f-loc', type: 'text', maxlength: '80', placeholder: 'e.g. Top bed #2' }); loc.value = c ? (c.location || '') : '';
+    var exp = el('input', { id: 'f-exp', type: 'text', maxlength: '60', placeholder: 'e.g. ~Mid July, or Summer' }); exp.value = c ? (c.expected || '') : '';
     var note = el('textarea', { id: 'f-note', rows: '2', maxlength: '200', placeholder: 'Quantity, day needed, or condition' }); note.value = c ? (c.note || '') : '';
     var err = el('div', { class: 'note', style: 'color:var(--g-peppers)' });
     function close() { modalOpen = false; $modal.textContent = ''; render(); }
@@ -552,11 +556,11 @@ body { padding-bottom: 96px; }
         var id = slug(nm);
         if (crops.some(function (x) { return x.id === id; })) id += '-' + Math.random().toString(36).slice(2, 5);
         var av = avail.value.trim() === '' ? null : Math.max(0, Math.round(Number(avail.value)) || 0);
-        var nc = { id: id, name: nm, group: group.value, status: 'growing', note: note.value.trim(), location: loc.value.trim(), updatedAt: now, unit: unit.value, available: av, requested: 0, counted: av === null ? null : now };
+        var nc = { id: id, name: nm, group: group.value, status: 'growing', note: note.value.trim(), location: loc.value.trim(), expected: exp.value.trim(), updatedAt: now, unit: unit.value, available: av, requested: 0, counted: av === null ? null : now };
         crops.push(nc);
         change(function (l) { return l.some(function (x) { return x.id === id; }) ? l : l.concat([nc]); });
       } else {
-        var upd = { name: nm, group: group.value, note: note.value.trim(), location: loc.value.trim(), updatedAt: now, unit: unit.value };
+        var upd = { name: nm, group: group.value, note: note.value.trim(), location: loc.value.trim(), expected: exp.value.trim(), updatedAt: now, unit: unit.value };
         var av2 = avail.value.trim() === '' ? null : Math.max(0, Math.round(Number(avail.value)) || 0);
         if (av2 !== c.available) { upd.available = av2; upd.counted = av2 === null ? null : now; }
         Object.assign(c, upd);
@@ -572,6 +576,7 @@ body { padding-bottom: 96px; }
       el('label', { for: 'f-unit', text: 'Counted in' }, [unit]),
       el('label', { for: 'f-avail', text: 'Available now' }, [avail]),
       el('label', { for: 'f-loc', text: 'Location' }, [loc]),
+      el('label', { for: 'f-exp', text: 'Expected harvest (growing only)' }, [exp]),
       el('label', { for: 'f-note', text: 'Note' }, [note]),
       err, el('div', { class: 'row' }, [del, cancel, save])
     ]);
