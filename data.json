@@ -554,7 +554,7 @@
   },
   {
    "id": "melon-bed3",
-   "name": "Melon",
+   "name": "Melon (Arwa)",
    "group": "veg",
    "status": "growing",
    "note": "",
@@ -562,7 +562,7 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "updatedAt": 1796200000000,
+   "updatedAt": 1796245531798,
    "location": "Top middle bed #3"
   }
  ]
