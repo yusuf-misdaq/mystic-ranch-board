@@ -453,13 +453,13 @@
    "id": "mexican-tarragon",
    "name": "Tarragon 'Mexican'",
    "group": "herbs",
-   "status": "wanted",
+   "status": "ready",
    "note": "",
    "unit": "bunches",
    "available": null,
    "requested": 0,
    "counted": null,
-   "updatedAt": 1796094940280,
+   "updatedAt": 1796245464031,
    "location": "By Dining Table"
   },
   {
