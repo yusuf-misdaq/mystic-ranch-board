@@ -280,17 +280,17 @@
   },
   {
    "id": "bell-pepper",
-   "name": "Pepper 'Bell California Wonder'",
+   "name": "Pepper 'Bell Golden California Wonder'",
    "group": "peppers",
    "status": "growing",
-   "note": "",
+   "note": "1 fruit low on the plant, ~2.5 in., firm",
    "unit": "pieces",
    "available": 1,
    "requested": 0,
    "counted": 1796086496234,
    "updatedAt": 1796087552847,
    "location": "Middle lower bed #8",
-   "expected": "~Late Dec–Jan (cold slows ripening)"
+   "expected": "~Feb (full-size green); turns gold weeks later"
   },
   {
    "id": "habanero",
@@ -362,14 +362,14 @@
    "name": "Squash 'Butternut'",
    "group": "veg",
    "status": "growing",
-   "note": "1 growing",
+   "note": "1 fruit, ~4 in., rind still soft",
    "updatedAt": 1796082574080,
    "unit": "pieces",
    "available": 0,
    "requested": 0,
    "counted": 1796086261941,
    "location": "Top middle bed #3",
-   "expected": "~Dec–Jan, once the rind is hard and tan"
+   "expected": "~Feb–Apr (cold may stall it)"
   },
   {
    "id": "zucchini",
@@ -415,14 +415,14 @@
    "name": "Okra",
    "group": "veg",
    "status": "growing",
-   "note": "",
+   "note": "Flower buds on several shoots; 2 tallest open in days",
    "updatedAt": 1796082691613,
    "unit": "pieces",
    "available": 1,
    "requested": 0,
    "counted": 1796086261941,
    "location": "Top bed #1",
-   "expected": "~Pods now; slows in cold, stops at frost"
+   "expected": "~Mid–late Dec (first pods ~1–2 weeks after bloom)"
   },
   {
    "id": "tomato-beefmaster",
@@ -509,17 +509,17 @@
   },
   {
    "id": "melon",
-   "name": "Watermelon",
+   "name": "Watermelon 'Crimson Sweet'",
    "group": "veg",
-   "status": "ready",
-   "note": "2 growing",
-   "updatedAt": 1796083111343,
+   "status": "growing",
+   "note": "3 fruits: two ~4 in., one ~2 in.",
+   "updatedAt": 1796246325062,
    "unit": "pieces",
    "available": 0,
    "requested": 0,
    "counted": 1796086261941,
    "location": "Middle bed #5",
-   "expected": ""
+   "expected": "~Apr–May (winter cold may stop them)"
   },
   {
    "id": "strawberry-sequoia",
@@ -553,14 +553,14 @@
    "name": "Pumpkin",
    "group": "veg",
    "status": "growing",
-   "note": "1 growing",
+   "note": "1 fruit, ~8 in., rind still soft and raw",
    "unit": "pieces",
    "available": 0,
    "requested": 0,
    "counted": 1796086261941,
    "updatedAt": 1796086261941,
    "location": "Middle bed #5",
-   "expected": "~Dec–Jan, once the rind is hard and the stem dries"
+   "expected": "~Jan–Feb (cold may slow it)"
   },
   {
    "id": "lemon-verbena",
@@ -609,14 +609,14 @@
    "name": "Melon ‘Arwa’",
    "group": "veg",
    "status": "growing",
-   "note": "",
+   "note": "Vine only so far",
    "unit": "pieces",
    "available": null,
    "requested": 0,
    "counted": null,
    "updatedAt": 1796245546127,
    "location": "Top middle bed #3",
-   "expected": "~Summer (needs warm weather)"
+   "expected": "~Jul–Aug"
   }
  ]
 }
