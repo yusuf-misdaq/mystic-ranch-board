@@ -418,7 +418,7 @@ body { padding-bottom: 96px; }
 
   // The red box lists every card the chef has asked for: an amount in Requested, or the card moved to Chef wants.
   var harvestQty = {};
-  function harvested(c) { return harvestQty[c.id] !== undefined ? harvestQty[c.id] : (c.requested || 0); }
+  function harvested(c) { return harvestQty[c.id] !== undefined ? harvestQty[c.id] : (c.requested || 1); }
   function renderRequests() {
     var box = document.getElementById('requests'); box.textContent = '';
     var reqs = crops.filter(function (c) { return c.requested > 0 || c.status === 'wanted'; }).sort(function (a, b) { return (a.name || '').localeCompare(b.name || ''); });
@@ -428,7 +428,7 @@ body { padding-bottom: 96px; }
       var hasQty = c.requested > 0;
       var detail = c.available === null ? 'Not counted yet' : c.available + ' available' + (hasQty && c.requested > c.available ? ' \u2013 short by ' + (c.requested - c.available) : '');
       var row = el('div', { class: 'req-row' }, [
-        el('div', { class: 'req-main' }, [el('span', { class: 'req-name', text: c.name }), el('span', { class: 'req-qty', text: hasQty ? c.requested + ' ' + c.unit : 'no amount given' })]),
+        el('div', { class: 'req-main' }, [el('span', { class: 'req-name', text: c.name }), el('span', { class: 'req-qty', text: hasQty ? c.requested + ' ' + c.unit : 'no amount given (counts as 1)' })]),
         el('span', { class: 'req-detail', text: detail }),
         el('div', { class: 'req-done' }, [
           el('span', { class: 'req-lbl', text: 'Harvested' }),
