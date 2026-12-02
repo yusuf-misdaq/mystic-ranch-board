@@ -312,18 +312,19 @@ body { padding-bottom: 96px; }
   var pending = {}, pendTimer = null, toNotify = {};
   var NTFY_TOPIC = 'mystic-ranch-chef-55947243d0';
   // Phone alert: one push to the ntfy app when the chef first asks for something.
-  function notifyChef(c) {
+  function notifyChef(c, kind) {
     var q = c.requested > 0 ? c.requested + ' ' + c.unit + ' of ' : '';
     try {
-      fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: NTFY_TOPIC, title: 'Chef request', message: 'Chef wants ' + q + c.name + (c.location ? ' (' + c.location + ')' : ''), priority: 4, tags: ['herb'] }) }).catch(function () {});
+      fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: NTFY_TOPIC, title: kind === 'changed' ? 'Chef changed a request' : 'Chef request', message: (kind === 'changed' ? 'Now: chef wants ' : 'Chef wants ') + q + c.name + (c.location ? ' (' + c.location + ')' : ''), priority: 4, tags: ['herb'] }) }).catch(function () {});
     } catch (e) {}
   }
   function queueUpdate(id, fields) {
     var c = crops.filter(function (x) { return x.id === id; })[0];
     if (!c) return;
-    var wasReq = c.requested > 0 || c.status === 'wanted';
+    var wasReq = c.requested > 0 || c.status === 'wanted', oldQty = c.requested || 0;
     Object.assign(c, fields);
-    if (!wasReq && (c.requested > 0 || c.status === 'wanted')) toNotify[id] = true;
+    if (!wasReq && (c.requested > 0 || c.status === 'wanted')) toNotify[id] = 'new';
+    else if (wasReq && c.requested > 0 && c.requested !== oldQty && !toNotify[id]) toNotify[id] = 'changed';
     pending[id] = Object.assign(pending[id] || {}, fields);
     clearTimeout(pendTimer); pendTimer = setTimeout(flushPending, 800);
     render();
@@ -332,7 +333,7 @@ body { padding-bottom: 96px; }
   function flushPending() {
     var p = pending; pending = {}; pendTimer = null;
     var tn = toNotify; toNotify = {};
-    Object.keys(tn).forEach(function (id) { var c = crops.filter(function (x) { return x.id === id; })[0]; if (c && (c.requested > 0 || c.status === 'wanted')) notifyChef(c); });
+    Object.keys(tn).forEach(function (id) { var c = crops.filter(function (x) { return x.id === id; })[0]; if (c && (c.requested > 0 || c.status === 'wanted')) notifyChef(c, tn[id]); });
     if (!Object.keys(p).length) return;
     change(function (l) { return l.map(function (x) { return p[x.id] ? Object.assign({}, x, p[x.id]) : x; }); });
   }
