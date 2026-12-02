@@ -3,7 +3,7 @@
  "crops": [
   {
    "id": "lemon-thyme",
-   "name": "Thyme 'Lemon Varigold’",
+   "name": "Thyme 'Lemon Variegated'",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -11,11 +11,12 @@
    "unit": "bunches",
    "available": 4,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Bottom bed #9"
   },
   {
    "id": "golden-oregano",
-   "name": "Oregano 'Golden' (By the Table)",
+   "name": "Oregano 'Golden'",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -23,7 +24,8 @@
    "unit": "bunches",
    "available": 2,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table · Bottom bed #9"
   },
   {
    "id": "rosemary-lemonade",
@@ -34,7 +36,8 @@
    "unit": "bunches",
    "available": 15,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Bottom bed #9"
   },
   {
    "id": "rosemary-trailing",
@@ -45,11 +48,12 @@
    "unit": "bunches",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Bottom bed #9"
   },
   {
    "id": "italian-parsley",
-   "name": "Parsley 'Italian' (By the Table)",
+   "name": "Parsley 'Italian'",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -57,11 +61,12 @@
    "unit": "bunches",
    "available": 15,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table"
   },
   {
    "id": "cilantro",
-   "name": "Cilantro (By the Table)",
+   "name": "Cilantro",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -69,11 +74,12 @@
    "unit": "bunches",
    "available": 7,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table"
   },
   {
    "id": "french-tarragon",
-   "name": "Tarragon 'French' (By the Table)",
+   "name": "Tarragon 'French'",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -81,7 +87,8 @@
    "unit": "bunches",
    "available": 3,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table"
   },
   {
    "id": "indian-dill",
@@ -92,7 +99,8 @@
    "unit": "bunches",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Middle bed #6"
   },
   {
    "id": "thai-basil",
@@ -103,7 +111,8 @@
    "unit": "bunches",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Top bed #2 · Top middle bed #4"
   },
   {
    "id": "greek-basil",
@@ -115,7 +124,8 @@
    "unit": "bunches",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Top bed #2"
   },
   {
    "id": "basil-emerald-tower",
@@ -127,11 +137,12 @@
    "unit": "bunches",
    "available": 45,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Top bed #2 · Top middle bed #4"
   },
   {
    "id": "kentucky-colonel-mint",
-   "name": "Mint 'Kentucky Colonel' (By the Table)",
+   "name": "Mint 'Kentucky Colonel'",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -139,11 +150,12 @@
    "unit": "bunches",
    "available": 30,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table"
   },
   {
    "id": "mojito-mint",
-   "name": "Mint 'Mojito' (By the Table)",
+   "name": "Mint 'Mojito'",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -151,11 +163,12 @@
    "unit": "bunches",
    "available": 10,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table"
   },
   {
    "id": "chocolate-mint",
-   "name": "Mint 'Chocolate' (By the Table)",
+   "name": "Mint 'Chocolate'",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -163,11 +176,12 @@
    "unit": "bunches",
    "available": 10,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table"
   },
   {
    "id": "lemon-balm",
-   "name": "Lemon balm (By the Table)",
+   "name": "Lemon balm",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -175,11 +189,12 @@
    "unit": "bunches",
    "available": 3,
    "requested": 0,
-   "counted": 1796087303608
+   "counted": 1796087303608,
+   "location": "By Dining Table"
   },
   {
    "id": "lavender",
-   "name": "Lavender (By the Table)",
+   "name": "Lavender",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -187,7 +202,8 @@
    "unit": "bunches",
    "available": 4,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "By Dining Table"
   },
   {
    "id": "lemongrass",
@@ -198,7 +214,8 @@
    "unit": "bunches",
    "available": 5,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Bottom bed #10"
   },
   {
    "id": "talon-onion",
@@ -210,7 +227,8 @@
    "unit": "bunches",
    "available": 12,
    "requested": 0,
-   "counted": 1796093152048
+   "counted": 1796093152048,
+   "location": "Lower middle bed #7"
   },
   {
    "id": "garlic",
@@ -221,7 +239,8 @@
    "unit": "pieces",
    "available": 14,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Lower middle bed #7"
   },
   {
    "id": "garlic-chives",
@@ -232,11 +251,12 @@
    "unit": "bunches",
    "available": 6,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Lower middle bed #7"
   },
   {
    "id": "bell-pepper",
-   "name": "Bell Pepper California Wonder'",
+   "name": "Pepper 'Bell California Wonder'",
    "group": "peppers",
    "status": "growing",
    "note": "",
@@ -244,7 +264,8 @@
    "available": 1,
    "requested": 0,
    "counted": 1796086496234,
-   "updatedAt": 1796087552847
+   "updatedAt": 1796087552847,
+   "location": "Middle lower bed #8"
   },
   {
    "id": "habanero",
@@ -255,7 +276,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Middle lower bed #8"
   },
   {
    "id": "jalapeno",
@@ -266,7 +288,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Middle lower bed #8"
   },
   {
    "id": "anaheim",
@@ -277,7 +300,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Middle lower bed #8"
   },
   {
    "id": "poblano",
@@ -288,7 +312,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Middle lower bed #8"
   },
   {
    "id": "bibb-lettuce",
@@ -299,7 +324,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Middle bed #6"
   },
   {
    "id": "butternut-squash",
@@ -311,7 +337,8 @@
    "unit": "pieces",
    "available": 0,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Top middle bed #3"
   },
   {
    "id": "zucchini",
@@ -322,7 +349,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": ""
   },
   {
    "id": "cucumber-mini-me",
@@ -333,7 +361,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Middle bed #6"
   },
   {
    "id": "eggplant-millionaire",
@@ -344,7 +373,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Top bed #1"
   },
   {
    "id": "okra",
@@ -356,7 +386,8 @@
    "unit": "pieces",
    "available": 1,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Top bed #1"
   },
   {
    "id": "tomato-beefmaster",
@@ -367,7 +398,8 @@
    "unit": "pieces",
    "available": 5,
    "requested": 0,
-   "counted": 1796087184988
+   "counted": 1796087184988,
+   "location": "Top middle bed #4"
   },
   {
    "id": "figs",
@@ -378,7 +410,8 @@
    "unit": "pieces",
    "available": 15,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Fruit trees"
   },
   {
    "id": "lemons",
@@ -389,7 +422,8 @@
    "unit": "pieces",
    "available": null,
    "requested": 0,
-   "counted": null
+   "counted": null,
+   "location": "Fruit trees"
   },
   {
    "id": "oranges",
@@ -400,7 +434,8 @@
    "unit": "pieces",
    "available": 75,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Fruit trees"
   },
   {
    "id": "tangerines",
@@ -411,7 +446,8 @@
    "unit": "pieces",
    "available": 100,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Fruit trees"
   },
   {
    "id": "mexican-tarragon",
@@ -423,7 +459,8 @@
    "available": null,
    "requested": 0,
    "counted": null,
-   "updatedAt": 1796094940280
+   "updatedAt": 1796094940280,
+   "location": ""
   },
   {
    "id": "melon",
@@ -435,7 +472,8 @@
    "unit": "pieces",
    "available": 0,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Middle bed #5"
   },
   {
    "id": "strawberry-sequoia",
@@ -446,7 +484,8 @@
    "unit": "pieces",
    "available": 0,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Top bed #1"
   },
   {
    "id": "lime",
@@ -458,7 +497,8 @@
    "unit": "pieces",
    "available": 100,
    "requested": 0,
-   "counted": 1796086261941
+   "counted": 1796086261941,
+   "location": "Fruit trees"
   },
   {
    "id": "pumpkin",
@@ -470,11 +510,12 @@
    "available": 0,
    "requested": 0,
    "counted": 1796086261941,
-   "updatedAt": 1796086261941
+   "updatedAt": 1796086261941,
+   "location": "Middle bed #5"
   },
   {
    "id": "lemon-verbena",
-   "name": "Lemon verbena (By the Table)",
+   "name": "Lemon verbena",
    "group": "herbs",
    "status": "ready",
    "note": "",
@@ -482,7 +523,8 @@
    "available": 7,
    "requested": 0,
    "counted": 1796086261941,
-   "updatedAt": 1796087284391
+   "updatedAt": 1796087284391,
+   "location": "By Dining Table"
   },
   {
    "id": "lemon-basil",
@@ -494,7 +536,34 @@
    "available": 30,
    "requested": 0,
    "counted": 1796086489556,
-   "updatedAt": 1796086489556
+   "updatedAt": 1796086489556,
+   "location": "Top bed #2"
+  },
+  {
+   "id": "elephant-garlic",
+   "name": "Elephant garlic",
+   "group": "alliums",
+   "status": "growing",
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null,
+   "updatedAt": 1796200000000,
+   "location": "Lower middle bed #7"
+  },
+  {
+   "id": "melon-bed3",
+   "name": "Melon",
+   "group": "veg",
+   "status": "growing",
+   "note": "",
+   "unit": "pieces",
+   "available": null,
+   "requested": 0,
+   "counted": null,
+   "updatedAt": 1796200000000,
+   "location": "Top middle bed #3"
   }
  ]
 }

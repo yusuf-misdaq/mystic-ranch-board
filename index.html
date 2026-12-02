@@ -121,7 +121,10 @@ body { padding-bottom: 96px; }
 .stock .num { width: 58px; text-align: center; padding: 6px 2px; font-weight: 600; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
 .stock .num::-webkit-outer-spin-button, .stock .num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .short { color: var(--g-peppers); font-size: 0.8rem; font-weight: 600; }
-.stock-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.stock-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+.stock-foot .loc { font-size: 0.75rem; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.stock-foot .counted { margin-left: auto; text-align: right; white-space: nowrap; }
+.stock-foot .btn { flex-basis: 100%; }
 .btn.small { padding: 5px 9px; font-size: 0.78rem; font-weight: 500; }
 
 :root { --alert: #c62828; }
@@ -262,6 +265,7 @@ body { padding-bottom: 96px; }
     if (o.available === undefined) o.available = null;
     if (o.requested === undefined) o.requested = 0;
     if (o.counted === undefined) o.counted = null;
+    if (typeof o.location !== 'string') o.location = '';
     return o;
   }
   // Older saved boards have no stock fields and no Limes card: fill them in on read.
@@ -305,11 +309,21 @@ body { padding-bottom: 96px; }
       .catch(function () { loaded = true; errMsg = 'Could not reach the board. Showing the last version loaded.'; render(); });
   }
 
-  var pending = {}, pendTimer = null;
+  var pending = {}, pendTimer = null, toNotify = {};
+  var NTFY_TOPIC = 'mystic-ranch-chef-55947243d0';
+  // Phone alert: one push to the ntfy app when the chef first asks for something.
+  function notifyChef(c) {
+    var q = c.requested > 0 ? c.requested + ' ' + c.unit + ' of ' : '';
+    try {
+      fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: NTFY_TOPIC, title: 'Chef request', message: 'Chef wants ' + q + c.name + (c.location ? ' (' + c.location + ')' : ''), priority: 4, tags: ['herb'] }) }).catch(function () {});
+    } catch (e) {}
+  }
   function queueUpdate(id, fields) {
     var c = crops.filter(function (x) { return x.id === id; })[0];
     if (!c) return;
+    var wasReq = c.requested > 0 || c.status === 'wanted';
     Object.assign(c, fields);
+    if (!wasReq && (c.requested > 0 || c.status === 'wanted')) toNotify[id] = true;
     pending[id] = Object.assign(pending[id] || {}, fields);
     clearTimeout(pendTimer); pendTimer = setTimeout(flushPending, 800);
     render();
@@ -317,6 +331,8 @@ body { padding-bottom: 96px; }
   // Several quick taps become one save. The saved values are the final numbers, not the taps.
   function flushPending() {
     var p = pending; pending = {}; pendTimer = null;
+    var tn = toNotify; toNotify = {};
+    Object.keys(tn).forEach(function (id) { var c = crops.filter(function (x) { return x.id === id; })[0]; if (c && (c.requested > 0 || c.status === 'wanted')) notifyChef(c); });
     if (!Object.keys(p).length) return;
     change(function (l) { return l.map(function (x) { return p[x.id] ? Object.assign({}, x, p[x.id]) : x; }); });
   }
@@ -343,7 +359,9 @@ body { padding-bottom: 96px; }
       el('div', { class: 'stock-row' }, [el('span', { class: 'lbl', text: 'Requested' }), stepper(c.requested || 0, 'requested ' + c.name, setReq), el('span', { class: 'unit', text: c.unit })])
     ];
     if (c.requested > 0 && c.available !== null && c.requested > c.available) rows.push(el('div', { class: 'short', text: 'Short by ' + (c.requested - c.available) + ' ' + c.unit }));
-    var foot = el('div', { class: 'stock-foot' }, [el('span', { class: 'when', text: c.counted ? 'Counted ' + ago(c.counted) : 'Not counted yet' })]);
+    var foot = el('div', { class: 'stock-foot' }, [
+      el('span', { class: 'loc', text: 'Location: ' + (c.location || '\u2013') }),
+      el('span', { class: 'when counted', text: c.counted ? 'Counted: ' + ago(c.counted) : 'Counted: not yet' })]);
     if (c.requested > 0) foot.appendChild(el('button', { class: 'btn ghost small', type: 'button', text: 'Harvested for chef', title: 'Take the requested amount off Available and clear the request', onclick: function () {
       var f = c.available === null ? { requested: 0 } : { available: Math.max(0, c.available - c.requested), requested: 0, counted: Date.now() };
       if (c.status === 'wanted') { f.status = 'ready'; f.updatedAt = Date.now(); }
@@ -356,7 +374,9 @@ body { padding-bottom: 96px; }
   function move(id, status) {
     var c = crops.filter(function (x) { return x.id === id; })[0];
     if (!c || c.status === status) return;
+    var wasReq = c.requested > 0 || c.status === 'wanted';
     c.status = status; c.updatedAt = Date.now(); render();
+    if (status === 'wanted' && !wasReq) notifyChef(c);
     var ts = c.updatedAt;
     change(function (l) { return l.map(function (x) { return x.id === id ? Object.assign({}, x, { status: status, updatedAt: ts }) : x; }); });
   }
@@ -468,6 +488,7 @@ body { padding-bottom: 96px; }
     ['bunches', 'pieces'].forEach(function (u) { unit.appendChild(el('option', { value: u, text: u })); });
     unit.value = c ? c.unit : (group.value === 'herbs' ? 'bunches' : 'pieces');
     var avail = el('input', { id: 'f-avail', type: 'number', inputmode: 'numeric', min: '0', step: '1', placeholder: 'Not counted' }); avail.value = c && c.available !== null ? String(c.available) : '';
+    var loc = el('input', { id: 'f-loc', type: 'text', maxlength: '80', placeholder: 'e.g. Top bed #2' }); loc.value = c ? (c.location || '') : '';
     var note = el('textarea', { id: 'f-note', rows: '2', maxlength: '200', placeholder: 'Quantity, day needed, or condition' }); note.value = c ? (c.note || '') : '';
     var err = el('div', { class: 'note', style: 'color:var(--g-peppers)' });
     function close() { modalOpen = false; $modal.textContent = ''; render(); }
@@ -485,11 +506,11 @@ body { padding-bottom: 96px; }
         var id = slug(nm);
         if (crops.some(function (x) { return x.id === id; })) id += '-' + Math.random().toString(36).slice(2, 5);
         var av = avail.value.trim() === '' ? null : Math.max(0, Math.round(Number(avail.value)) || 0);
-        var nc = { id: id, name: nm, group: group.value, status: 'growing', note: note.value.trim(), updatedAt: now, unit: unit.value, available: av, requested: 0, counted: av === null ? null : now };
+        var nc = { id: id, name: nm, group: group.value, status: 'growing', note: note.value.trim(), location: loc.value.trim(), updatedAt: now, unit: unit.value, available: av, requested: 0, counted: av === null ? null : now };
         crops.push(nc);
         change(function (l) { return l.some(function (x) { return x.id === id; }) ? l : l.concat([nc]); });
       } else {
-        var upd = { name: nm, group: group.value, note: note.value.trim(), updatedAt: now, unit: unit.value };
+        var upd = { name: nm, group: group.value, note: note.value.trim(), location: loc.value.trim(), updatedAt: now, unit: unit.value };
         var av2 = avail.value.trim() === '' ? null : Math.max(0, Math.round(Number(avail.value)) || 0);
         if (av2 !== c.available) { upd.available = av2; upd.counted = av2 === null ? null : now; }
         Object.assign(c, upd);
@@ -504,6 +525,7 @@ body { padding-bottom: 96px; }
       el('label', { for: 'f-group', text: 'Group' }, [group]),
       el('label', { for: 'f-unit', text: 'Counted in' }, [unit]),
       el('label', { for: 'f-avail', text: 'Available now' }, [avail]),
+      el('label', { for: 'f-loc', text: 'Location' }, [loc]),
       el('label', { for: 'f-note', text: 'Note' }, [note]),
       err, el('div', { class: 'row' }, [del, cancel, save])
     ]);
