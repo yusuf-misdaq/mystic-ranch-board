@@ -131,7 +131,8 @@ body { padding-bottom: 96px; }
 .requests { background: var(--alert); color: #fff; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 8px; box-shadow: 0 4px 16px rgba(198, 40, 40, .35); }
 .requests h2 { font-family: var(--font-head); font-size: 1.2rem; margin: 0; text-transform: uppercase; letter-spacing: .05em; }
 .req-done { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; }
-.req-done .step button, .req-done .num { color: #222; }
+.req-done .step button, .req-done .num { color: #222; background: #fff; border: 1px solid rgba(0,0,0,.2); }
+.linkbtn { background: none; border: 0; padding: 2px 0; color: #fff; font-size: .8rem; text-decoration: underline; cursor: pointer; opacity: .9; flex-basis: 100%; text-align: left; }
 .req-row .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
 .req-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, .16); border-radius: 6px; padding: 9px 12px; }
 .req-main { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; min-width: 0; }
@@ -417,7 +418,7 @@ body { padding-bottom: 96px; }
   }
 
   // The red box lists every card the chef has asked for: an amount in Requested, or the card moved to Chef wants.
-  var harvestQty = {};
+  var harvestQty = {}, adjusting = {};
   function harvested(c) { return harvestQty[c.id] !== undefined ? harvestQty[c.id] : (c.requested || 1); }
   function renderRequests() {
     var box = document.getElementById('requests'); box.textContent = '';
@@ -430,21 +431,22 @@ body { padding-bottom: 96px; }
       var row = el('div', { class: 'req-row' }, [
         el('div', { class: 'req-main' }, [el('span', { class: 'req-name', text: c.name }), el('span', { class: 'req-qty', text: hasQty ? c.requested + ' ' + c.unit : 'no amount given (counts as 1)' })]),
         el('span', { class: 'req-detail', text: detail }),
-        el('div', { class: 'req-done' }, [
+        el('button', { class: 'linkbtn', type: 'button', text: adjusting[c.id] ? 'Use the requested amount' : 'Harvested a different amount?', onclick: function () { if (adjusting[c.id]) { delete harvestQty[c.id]; delete adjusting[c.id]; } else adjusting[c.id] = true; render(); } }),
+        adjusting[c.id] ? el('div', { class: 'req-done' }, [
           el('span', { class: 'req-lbl', text: 'Harvested' }),
           stepper(harvested(c), 'harvested ' + c.name, function (v) { harvestQty[c.id] = v || 0; render(); }),
-          el('span', { class: 'req-lbl', text: c.unit })]),
+          el('span', { class: 'req-lbl', text: c.unit })]) : null,
         el('button', { class: 'btn', type: 'button', text: 'Order fulfilled', title: 'Take the harvested amount off Available, mark Counted just now, and clear the request', onclick: function () {
           var q = harvested(c), f = { requested: 0 };
           if (c.available !== null && q > 0) { f.available = Math.max(0, c.available - q); f.counted = Date.now(); }
           if (c.status === 'wanted') { f.status = 'ready'; f.updatedAt = Date.now(); }
-          delete harvestQty[c.id];
+          delete harvestQty[c.id]; delete adjusting[c.id];
           queueUpdate(c.id, f);
         } }),
         el('button', { class: 'btn ghost', type: 'button', text: 'Cancel request', title: 'Clear the request without changing Available', onclick: function () {
           var f = { requested: 0 };
           if (c.status === 'wanted') { f.status = 'ready'; f.updatedAt = Date.now(); }
-          delete harvestQty[c.id];
+          delete harvestQty[c.id]; delete adjusting[c.id];
           queueUpdate(c.id, f);
         } })
       ]);
