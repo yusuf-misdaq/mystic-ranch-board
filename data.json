@@ -404,9 +404,9 @@
    "status": "ready",
    "note": "",
    "unit": "pieces",
-   "available": null,
+   "available": 3,
    "requested": 0,
-   "counted": null,
+   "counted": 1796267055136,
    "location": "Top bed #1",
    "expected": ""
   },
