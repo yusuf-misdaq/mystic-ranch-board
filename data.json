@@ -277,11 +277,15 @@
    "status": "ready",
    "note": "",
    "unit": "bunches",
-   "available": 6,
-   "requested": 1,
-   "counted": 1796086261941,
+   "available": 5,
+   "requested": 0,
+   "counted": 1796682344346,
    "location": "Lower middle bed #7",
-   "expected": ""
+   "expected": "",
+   "harvest": {
+    "day": "2026-12-07",
+    "qty": 1
+   }
   },
   {
    "id": "bell-pepper",
