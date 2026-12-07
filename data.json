@@ -618,6 +618,20 @@
    "updatedAt": 1796245546127,
    "location": "Top middle bed #3",
    "expected": "~Jul–Aug"
+  },
+  {
+   "id": "celery",
+   "name": "Celery",
+   "group": "veg",
+   "status": "ready",
+   "note": "",
+   "unit": "bunches",
+   "available": 20,
+   "requested": 0,
+   "counted": 1796673457696,
+   "updatedAt": 1796673457696,
+   "location": "",
+   "expected": ""
   }
  ]
 }
