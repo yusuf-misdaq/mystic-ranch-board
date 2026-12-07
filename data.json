@@ -637,6 +637,20 @@
    "updatedAt": 1796681484309,
    "location": "",
    "expected": ""
+  },
+  {
+   "id": "grapefruit",
+   "name": "Grapefruit",
+   "group": "fruit",
+   "status": "growing",
+   "note": "",
+   "location": "Trees",
+   "expected": "",
+   "updatedAt": 1796681746982,
+   "unit": "pieces",
+   "available": 20,
+   "requested": 0,
+   "counted": 1796681746982
   }
  ]
 }
