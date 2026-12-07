@@ -631,9 +631,9 @@
    "status": "ready",
    "note": "",
    "unit": "bunches",
-   "available": 19,
+   "available": 20,
    "requested": 0,
-   "counted": 1796681938360,
+   "counted": 1796681940749,
    "updatedAt": 1796681484309,
    "location": "",
    "expected": ""
