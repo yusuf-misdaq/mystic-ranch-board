@@ -264,11 +264,15 @@
    "status": "ready",
    "note": "",
    "unit": "pieces",
-   "available": 14,
-   "requested": 2,
-   "counted": 1796086261941,
+   "available": 12,
+   "requested": 0,
+   "counted": 1796682702460,
    "location": "Lower middle bed #7",
-   "expected": ""
+   "expected": "",
+   "harvest": {
+    "day": "2026-12-07",
+    "qty": 2
+   }
   },
   {
    "id": "garlic-chives",
