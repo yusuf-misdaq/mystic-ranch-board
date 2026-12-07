@@ -114,7 +114,7 @@
    "id": "thai-basil",
    "name": "Basil 'Thai'",
    "group": "herbs",
-   "status": "wanted",
+   "status": "ready",
    "note": "",
    "unit": "bunches",
    "available": null,
@@ -122,7 +122,11 @@
    "counted": null,
    "location": "Top bed #2 · Top middle bed #4",
    "expected": "",
-   "updatedAt": 1796681476742
+   "updatedAt": 1796681509015,
+   "harvest": {
+    "day": "2026-12-07",
+    "qty": 1
+   }
   },
   {
    "id": "greek-basil",
