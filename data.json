@@ -401,7 +401,7 @@
    "id": "eggplant-millionaire",
    "name": "Eggplant 'Millionaire'",
    "group": "veg",
-   "status": "wanted",
+   "status": "ready",
    "note": "",
    "unit": "pieces",
    "available": 4,
@@ -409,7 +409,7 @@
    "counted": 1796681330259,
    "location": "Top bed #1",
    "expected": "",
-   "updatedAt": 1796681353233
+   "updatedAt": 1796681355850
   },
   {
    "id": "okra",
