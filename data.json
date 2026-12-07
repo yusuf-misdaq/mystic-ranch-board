@@ -624,13 +624,13 @@
    "id": "celery",
    "name": "Celery",
    "group": "veg",
-   "status": "wanted",
+   "status": "ready",
    "note": "",
    "unit": "bunches",
    "available": 20,
    "requested": 0,
    "counted": 1796673457696,
-   "updatedAt": 1796681474397,
+   "updatedAt": 1796681484309,
    "location": "",
    "expected": ""
   }
