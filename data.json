@@ -264,9 +264,9 @@
    "status": "ready",
    "note": "",
    "unit": "pieces",
-   "available": 12,
+   "available": 14,
    "requested": 0,
-   "counted": 1796682702460,
+   "counted": 1796682723197,
    "location": "Lower middle bed #7",
    "expected": "",
    "harvest": {
