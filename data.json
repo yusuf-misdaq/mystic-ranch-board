@@ -437,9 +437,9 @@
    "status": "ready",
    "note": "",
    "unit": "pieces",
-   "available": 5,
+   "available": 4,
    "requested": 0,
-   "counted": 1796087184988,
+   "counted": 1796681614693,
    "location": "Top middle bed #4",
    "expected": ""
   },
